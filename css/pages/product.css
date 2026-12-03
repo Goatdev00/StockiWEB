@@ -115,9 +115,16 @@
   color: var(--color-texto-secundario);
 }
 
-.product-info__stock--out {
-  color: var(--color-error);
-  font-weight: 600;
+/* Ocupa el lugar del precio cuando el producto está agotado */
+.product-info__soldout {
+  align-self: flex-start;
+  padding: 4px 14px;
+  border-radius: 14px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-secundario);
+  font-size: 1.1rem;
+  font-weight: 700;
+  text-transform: uppercase;
 }
 
 .product-info__seller {

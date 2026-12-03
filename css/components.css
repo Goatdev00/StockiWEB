@@ -399,6 +399,18 @@
   overflow: hidden;
 }
 
+/* Ocupa el lugar del precio cuando el producto está agotado */
+.product-card__soldout {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 12px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-secundario);
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
 .product-card__shipping {
   color: var(--color-exito);
   font-size: 0.8rem;

@@ -718,69 +718,79 @@ create policy "stocki_product_images_delete" on storage.objects
   );
 
 -- ============================================================
--- 6. DATOS SEMILLA (3 categorías, 12 productos)
+-- 6. DATOS SEMILLA (4 categorías, 7 productos de Instagram)
 -- ============================================================
+-- Catálogo de la casa publicado en Instagram (@stocki.col). Todos empiezan
+-- AGOTADOS (stock 0, precio 0): la web muestra "Agotado" en lugar del precio.
+-- Una base que ya tenía los productos de demostración se migra con
+-- supabase/catalogo-instagram.sql (mismos productos).
 
 insert into public.categories (name, slug) values
   ('Tecnología', 'tecnologia'),
   ('Hogar', 'hogar'),
-  ('Deportes', 'deportes')
+  ('Belleza y cuidado personal', 'belleza-cuidado-personal'),
+  ('Motos', 'motos')
 on conflict (slug) do nothing;
 
 do $$
 begin
   if not exists (select 1 from public.products) then
     insert into public.products
-      (title, description, category_id, price, stock, images, free_shipping)
-    values
-      ('Audífonos inalámbricos Bluetooth 5.3',
-       'Audífonos in-ear con cancelación de ruido, estuche de carga y 30 horas de batería total. Resistencia al agua IPX4.',
-       (select id from public.categories where slug = 'tecnologia'), 129900, 25,
-       array['https://stocki.site/assets/products/stocki-audifonos.webp'], true),
-      ('Smartwatch deportivo con GPS',
-       'Reloj inteligente con GPS integrado, monitoreo de ritmo cardíaco, oxígeno en sangre y más de 100 modos deportivos.',
-       (select id from public.categories where slug = 'tecnologia'), 349900, 15,
-       array['https://stocki.site/assets/products/stocki-smartwatch.webp'], true),
-      ('Teclado mecánico RGB switch red',
-       'Teclado mecánico 60% con switches red, retroiluminación RGB personalizable y keycaps double-shot.',
-       (select id from public.categories where slug = 'tecnologia'), 189900, 30,
-       array['https://stocki.site/assets/products/stocki-teclado.webp'], false),
-      ('Cámara de seguridad WiFi 2K',
-       'Cámara IP con visión nocturna, detección de movimiento, audio bidireccional y almacenamiento en la nube o microSD.',
-       (select id from public.categories where slug = 'tecnologia'), 159900, 20,
-       array['https://stocki.site/assets/products/stocki-camara.webp'], true),
-      ('Juego de sábanas 300 hilos queen',
-       'Juego de sábanas de microfibra premium 300 hilos: ajustable, plana y dos fundas de almohada. Suaves e hipoalergénicas.',
-       (select id from public.categories where slug = 'hogar'), 89900, 40,
-       array['https://stocki.site/assets/products/stocki-sabanas.webp'], false),
-      ('Licuadora de vaso 1200 W',
-       'Licuadora de alta potencia con vaso de vidrio de 1.5 L, 5 velocidades, función pulso y cuchillas de acero inoxidable.',
-       (select id from public.categories where slug = 'hogar'), 219900, 12,
-       array['https://stocki.site/assets/products/stocki-licuadora.webp'], true),
-      ('Lámpara LED de escritorio táctil',
-       'Lámpara de escritorio con 3 temperaturas de color, brillo regulable, puerto USB de carga y brazo plegable.',
-       (select id from public.categories where slug = 'hogar'), 59900, 50,
-       array['https://stocki.site/assets/products/stocki-lampara.webp'], false),
-      ('Organizador de cocina 4 niveles',
-       'Estante organizador multiusos de acero con 4 niveles, ideal para especias, frascos y utensilios. Fácil de armar.',
-       (select id from public.categories where slug = 'hogar'), 45900, 35,
-       array['https://stocki.site/assets/products/stocki-organizador.webp'], false),
-      ('Balón de fútbol profesional N.º 5',
-       'Balón cosido a máquina tamaño 5, cubierta de PU resistente a la abrasión, cámara de butilo para mejor retención de aire.',
-       (select id from public.categories where slug = 'deportes'), 79900, 45,
-       array['https://stocki.site/assets/products/stocki-balon.webp'], false),
-      ('Par de mancuernas recubiertas 10 kg',
-       'Mancuernas hexagonales de 5 kg cada una con recubrimiento de neopreno antideslizante. Ideales para entrenar en casa.',
-       (select id from public.categories where slug = 'deportes'), 119900, 18,
-       array['https://stocki.site/assets/products/stocki-mancuernas.webp'], true),
-      ('Bicicleta estática plegable',
-       'Bicicleta estática con 8 niveles de resistencia magnética, pantalla LCD, sensor de pulso y diseño plegable para ahorrar espacio.',
-       (select id from public.categories where slug = 'deportes'), 999900, 8,
-       array['https://stocki.site/assets/products/stocki-bicicleta.webp'], true),
-      ('Colchoneta de yoga antideslizante 6 mm',
-       'Mat de yoga de TPE ecológico de 6 mm con doble cara antideslizante y correa de transporte incluida.',
-       (select id from public.categories where slug = 'deportes'), 39900, 60,
-       array['https://stocki.site/assets/products/stocki-colchoneta.webp'], false);
+      (title, description, category_id, price, stock, images, free_shipping, created_at)
+    select
+      v.title,
+      v.description,
+      c.id,
+      0,
+      0,
+      v.images,
+      false,
+      now() - make_interval(secs => v.orden)
+    from (values
+  (1, 'Cesto para ropa sucia de 2 compartimentos',
+   'Cesto organizador con dos compartimentos (Dark Laundry / Light Laundry) para separar la ropa oscura de la clara desde que te la quitas. Estructura metálica en X, bolsa de tela y asas para llevarlo hasta la lavadora.',
+   'hogar',
+   array['https://stocki.site/assets/products/ig-cesto-ropa-1.webp',
+         'https://stocki.site/assets/products/ig-cesto-ropa-2.webp',
+         'https://stocki.site/assets/products/ig-cesto-ropa-3.webp']),
+  (2, 'Kit de herramientas para el hogar con maletín',
+   'Kit completo para reparaciones de la casa en un maletín compacto: martillo, alicate, alicate de punta, llave ajustable, nivel, flexómetro de 3 m, pelacables, destornillador con puntas intercambiables, destornilladores de precisión, llaves hexagonales, bisturí y tornillos con chazos.',
+   'hogar',
+   array['https://stocki.site/assets/products/ig-kit-herramientas-1.webp',
+         'https://stocki.site/assets/products/ig-kit-herramientas-2.webp',
+         'https://stocki.site/assets/products/ig-kit-herramientas-3.webp']),
+  (3, 'Limpiador eléctrico de brochas de maquillaje',
+   'Lava tus brochas de maquillaje sin esfuerzo: ponlas en la tapa, agrega agua con jabón y enciende el limpiador con un toque. Las brochas giran dentro del vaso y quedan limpias, lo que también ayuda a cuidar tu piel.',
+   'belleza-cuidado-personal',
+   array['https://stocki.site/assets/products/ig-limpiador-brochas-1.webp',
+         'https://stocki.site/assets/products/ig-limpiador-brochas-2.webp',
+         'https://stocki.site/assets/products/ig-limpiador-brochas-3.webp']),
+  (4, 'Cinturón térmico para cólicos menstruales',
+   'Cinturón con almohadilla de calor y masaje para aliviar los cólicos menstruales. Se maneja con dos botones en el frente y su correa se ajusta a la cintura para que puedas seguir con tu día.',
+   'belleza-cuidado-personal',
+   array['https://stocki.site/assets/products/ig-cinturon-colicos-1.webp',
+         'https://stocki.site/assets/products/ig-cinturon-colicos-2.webp',
+         'https://stocki.site/assets/products/ig-cinturon-colicos-3.webp']),
+  (5, 'Licuadora portátil tipo botella',
+   'Licuadora portátil en forma de botella para preparar jugos, batidos y smoothies donde estés. Vaso transparente, tapa con correa para llevarla y cuchillas de cuatro aspas. Colores: morado, azul y rosado.',
+   'hogar',
+   array['https://stocki.site/assets/products/ig-licuadora-portatil-1.webp',
+         'https://stocki.site/assets/products/ig-licuadora-portatil-2.webp',
+         'https://stocki.site/assets/products/ig-licuadora-portatil-3.webp']),
+  (6, 'AirPods 3 – Audífonos inalámbricos',
+   'Audífonos inalámbricos AirPods 3 con estuche de carga. Se conectan por Bluetooth a tu celular para escuchar música y contestar llamadas.',
+   'tecnologia',
+   array['https://stocki.site/assets/products/ig-airpods-3-1.webp',
+         'https://stocki.site/assets/products/ig-airpods-3-2.webp',
+         'https://stocki.site/assets/products/ig-airpods-3-3.webp']),
+  (7, 'Luz LED ojo de ángel de alta potencia para moto',
+   'Exploradora LED tipo ojo de ángel para moto: doble foco LED de alta potencia rodeado por un aro de luz. Ilumina mejor tu camino y le da un estilo único a tu moto.',
+   'motos',
+   array['https://stocki.site/assets/products/ig-ojo-de-angel-1.webp',
+         'https://stocki.site/assets/products/ig-ojo-de-angel-2.webp',
+         'https://stocki.site/assets/products/ig-ojo-de-angel-3.webp'])
+    ) as v(orden, title, description, category_slug, images)
+    join public.categories c on c.slug = v.category_slug;
   end if;
 end $$;
 

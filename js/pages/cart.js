@@ -49,7 +49,8 @@ function rowHtml(row) {
     ? `<a class="cart-item__title" href="./product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(title)}</a>`
     : `<span class="cart-item__title">${escapeHtml(title)}</span>`;
 
-  const unitPriceHtml = product
+  // Un producto agotado no muestra precio (igual que en el catálogo)
+  const unitPriceHtml = product && issue !== 'no-stock'
     ? `<p class="cart-item__unit-price">Precio unitario: ${formatPrice(product.price)}</p>`
     : '';
 
@@ -57,7 +58,7 @@ function rowHtml(row) {
   if (issue === 'missing') {
     statusHtml = '<span class="badge badge--cancelada">No disponible</span>';
   } else if (issue === 'no-stock') {
-    statusHtml = '<span class="badge badge--cancelada">Sin stock</span>';
+    statusHtml = '<span class="badge badge--cancelada">Agotado</span>';
   } else if (issue === 'low-stock') {
     statusHtml = `<p class="cart-item__warning">Solo quedan ${product.stock} unidades: ajusta la cantidad</p>`;
   }

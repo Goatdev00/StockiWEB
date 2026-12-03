@@ -59,12 +59,17 @@ function detailHtml(item) {
          ${escapeHtml(item.category_name ?? 'Ver categoría')}
        </a>`
     : '';
-  const shippingHtml = item.free_shipping
+  // Agotado: el aviso ocupa el lugar del precio, que se vuelve a mostrar
+  // cuando el producto tenga stock de nuevo
+  const priceHtml = inStock
+    ? `<p class="product-info__price">${formatPrice(item.price)}</p>`
+    : '<p class="product-info__soldout">Agotado</p>';
+  const shippingHtml = item.free_shipping && inStock
     ? '<p class="product-info__shipping">Envío gratis</p>'
     : '';
   const stockHtml = inStock
     ? `<p class="product-info__stock">${Number(item.stock)} disponibles</p>`
-    : '<p class="product-info__stock product-info__stock--out">Sin stock</p>';
+    : '<p class="product-info__stock">Sin unidades disponibles por ahora</p>';
   // Sin stock se oculta el selector: la cantidad no aplica y los CTA van deshabilitados
   const qtyHtml = inStock
     ? `
@@ -90,7 +95,7 @@ function detailHtml(item) {
       <div class="product-info">
         ${categoryHtml}
         <h1 class="product-info__title">${escapeHtml(item.title)}</h1>
-        <p class="product-info__price">${formatPrice(item.price)}</p>
+        ${priceHtml}
         ${shippingHtml}
         ${stockHtml}
         <p class="product-info__seller">Vendido por <strong>${escapeHtml(item.seller_name ?? 'Stocki')}</strong></p>

@@ -1,14 +1,23 @@
-# Créditos de las fotos de demostración
+# Créditos de las fotos de productos
 
-Las fotos de esta carpeta ilustran los productos de demostración de Stocki
-(los 12 productos semilla y el catálogo simulado de Dropi). Provienen de
+## Catálogo de Stocki (`ig-*.webp`)
+
+Fotos propias de Stocki, tomadas de las publicaciones de producto de su
+Instagram ([@stocki.col](https://www.instagram.com/stocki.col/)). Cada
+producto tiene tres: las dos publicaciones del feed (`-1`, `-2`) y la portada
+de su video (`-3`), recortadas a un cuadrado de 800 × 800 px sin el logo
+superior y convertidas a WebP. Los productos que las usan están en
+`supabase/catalogo-instagram.sql`.
+
+## Fotos de demostración (`stocki-*.webp`, `dropi-*.webp`)
+
+Ilustran los 12 productos de demostración que tuvo el sitio al principio (hoy
+desactivados) y el catálogo simulado de Dropi. Provienen de
 [Wikimedia Commons](https://commons.wikimedia.org/) bajo licencias libres y
 fueron recortadas a 800 × 800 px y convertidas a WebP. Las obras con licencia
-CC BY-SA conservan esa misma licencia en su versión recortada.
-
-Se alojan en el propio sitio para no depender de servicios externos de
-imágenes. Cuando un producto real reemplace a uno de demostración, su foto se
-sube desde el panel del vendedor y estos archivos pueden eliminarse.
+CC BY-SA conservan esa misma licencia en su versión recortada. Las
+`stocki-*.webp` se pueden borrar una vez aplicado `catalogo-instagram.sql` en
+la base; las `dropi-*.webp` las sigue usando el mock de Dropi.
 
 | Archivo | Obra original | Autor | Licencia |
 | --- | --- | --- | --- |
