@@ -3,6 +3,8 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
+  <!-- Quita "index" y ".html" de la barra de direcciones (ver js/cleanUrl.js) -->
+  <script src="./js/cleanUrl.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Finalizar compra — Stocki</title>
   <meta name="description" content="Completa tus datos de envío y paga de forma segura con Bold o MercadoPago." />
@@ -29,7 +31,7 @@
           <h2 class="card__title">Datos de envío</h2>
           <p class="checkout-guest" id="guest-notice" hidden>
             Estás comprando como invitado: no necesitas crear una cuenta.
-            <a class="checkout-guest__link" href="./auth.html?next=checkout.html">¿Ya tienes cuenta? Ingresa</a>
+            <a class="checkout-guest__link" href="./auth?next=checkout">¿Ya tienes cuenta? Ingresa</a>
           </p>
           <form class="form" id="checkout-form" novalidate>
             <div class="form-field">
@@ -107,7 +109,7 @@
               No pudimos iniciar el pago en este momento. Desde la página de tu orden puedes
               reintentarlo cuando quieras.
             </p>
-            <a class="btn btn--secondary" id="payment-retry-link" href="./index.html">Ver mi orden</a>
+            <a class="btn btn--secondary" id="payment-retry-link" href="./">Ver mi orden</a>
           </section>
         </section>
 

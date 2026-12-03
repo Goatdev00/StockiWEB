@@ -23,7 +23,7 @@ function renderEmptyCart() {
   renderEmptyState(getContainer(), {
     title: 'Tu carrito está vacío',
     text: 'Explora el catálogo y agrega productos para verlos aquí.',
-    actionHtml: '<a class="btn btn--primary" href="./search.html">Descubrir productos</a>',
+    actionHtml: '<a class="btn btn--primary" href="./search">Descubrir productos</a>',
   });
 }
 
@@ -46,7 +46,7 @@ function rowHtml(row) {
   const blocked = issue === 'missing' || issue === 'no-stock';
 
   const titleHtml = product
-    ? `<a class="cart-item__title" href="./product.html?id=${encodeURIComponent(product.id)}">${escapeHtml(title)}</a>`
+    ? `<a class="cart-item__title" href="./product?id=${encodeURIComponent(product.id)}">${escapeHtml(title)}</a>`
     : `<span class="cart-item__title">${escapeHtml(title)}</span>`;
 
   // Un producto agotado no muestra precio (igual que en el catálogo)
@@ -163,7 +163,7 @@ async function handleAction(button) {
 
 // El checkout admite compradores con cuenta e invitados: no se exige sesión
 function goToCheckout() {
-  window.location.href = './checkout.html';
+  window.location.href = './checkout';
 }
 
 function bindEvents() {

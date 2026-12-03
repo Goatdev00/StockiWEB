@@ -81,7 +81,7 @@ async function loadResults({ append = false } = {}) {
       renderEmptyState(container, {
         title: 'No encontramos resultados',
         text: 'Prueba con otras palabras o revisa los filtros seleccionados.',
-        actionHtml: '<a class="btn btn--secondary" href="./search.html">Ver todo el catálogo</a>',
+        actionHtml: '<a class="btn btn--secondary" href="./search">Ver todo el catálogo</a>',
       });
       updateLoadMoreButton();
       return;

@@ -33,11 +33,14 @@ Marketplace estilo MercadoLibre Colombia: cualquiera puede comprar —con cuenta
 │   ├── components.css    Componentes compartidos (BEM)
 │   └── pages/            Estilos por página
 ├── js/
+│   ├── cleanUrl.js       Quita "index" y ".html" de la barra (va en el <head> de cada página)
 │   ├── supabaseClient.js Configuración única de Supabase
 │   ├── api/              Acceso a datos (Supabase + Edge Functions)
 │   ├── ui/               Renderizado del DOM (layout, toasts, modales…)
 │   ├── pages/            Controlador de cada página (orquesta api + ui)
 │   └── utils/            Helpers (formato COP, DOM)
+├── scripts/
+│   └── check-clean-urls.sh  Comprobación de URLs limpias (la corre el deploy)
 └── supabase/
     ├── schema.sql        Esquema completo: tablas, RLS, Storage, seed
     ├── config.toml       Config CLI (funciones públicas: webhooks y payments-create)
@@ -52,19 +55,23 @@ Marketplace estilo MercadoLibre Colombia: cualquiera puede comprar —con cuenta
         └── dropi-sync/             Sincroniza stock/costos desde Dropi
 ```
 
+## URLs limpias
+
+La barra de direcciones nunca muestra `index` ni `.html`: el inicio es `stocki.site/` y cada sección va sin extensión (`/search`, `/product?id=…`, `/cart`, `/account#compras`…). GitHub Pages ya sirve `/product` con `product.html`, así que basta con escribir así los enlaces. Reglas para cualquier página, incluidas las nuevas:
+
+1. Los enlaces y redirecciones van sin extensión: `./product?id=…`, `./cart`, y `./` para el inicio (nunca `./index`).
+2. Cada página carga en su `<head>`, justo después de `<meta charset>`, `<script src="./js/cleanUrl.js"></script>`. Ese script limpia la dirección cuando alguien llega por un enlace viejo con `.html` (enlaces guardados, el retorno de una pasarela de pago, buscadores).
+3. El deploy corre `scripts/check-clean-urls.sh` antes de publicar: si algún enlace usa `.html` o `./index`, o una página no carga `cleanUrl.js`, falla y no publica. Se puede correr a mano con `bash scripts/check-clean-urls.sh`.
+
 ## Desarrollo local
 
-Los módulos ES no funcionan abriendo el archivo con doble clic (`file://`): sirve la carpeta por HTTP.
+Los módulos ES no funcionan abriendo el archivo con doble clic (`file://`): sirve la carpeta por HTTP con un servidor que, como GitHub Pages, sirva `/product` con `product.html`:
 
 ```bash
-# Opción 1 (Python)
-python -m http.server 5500
-
-# Opción 2 (Node)
-npx serve .
+npx serve . -l 5500
 ```
 
-Abre `http://localhost:5500`. Necesitas haber ejecutado `supabase/schema.sql` en el editor SQL de tu proyecto Supabase para ver datos.
+Abre `http://localhost:5500`. (`python -m http.server` no sirve direcciones sin extensión: los enlaces internos darían 404.) Necesitas haber ejecutado `supabase/schema.sql` en el editor SQL de tu proyecto Supabase para ver datos.
 
 ## Puesta en marcha completa
 
@@ -83,7 +90,7 @@ El checkout no exige sesión. Sin cuenta, el flujo es:
 
 1. `create_guest_order()` (función SQL `SECURITY DEFINER`) crea la orden con `buyer_id = NULL`. Valida en el servidor productos, stock y datos de envío, y calcula precios y total desde `products`: del navegador solo acepta qué producto y cuántas unidades.
 2. Devuelve un **token secreto** que solo conoce el comprador: en la base queda únicamente su hash SHA-256 (`orders.guest_token_hash`), así que ni un vendedor ni un admin que lea la fila pueden usarlo.
-3. Con ese token el invitado consulta su orden (`get_guest_order()`) y la paga (`payments-create` lo acepta en lugar de la sesión). El enlace de su orden es `order-confirmation.html?order=…&token=…`; como no hay cuenta ni «Mis compras», ese enlace es su único acceso y la página le pide guardarlo.
+3. Con ese token el invitado consulta su orden (`get_guest_order()`) y la paga (`payments-create` lo acepta en lugar de la sesión). El enlace de su orden es `order-confirmation?order=…&token=…`; como no hay cuenta ni «Mis compras», ese enlace es su único acceso y la página le pide guardarlo.
 
 Las órdenes con cuenta no cambian: siguen protegidas por RLS y por la sesión de su dueño, y el token de invitado nunca las abre.
 

@@ -26,6 +26,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      # Ninguna dirección del sitio muestra "index" ni ".html": si un enlace
+      # nuevo los usa, o una página nueva no carga js/cleanUrl.js, no se publica
+      - name: Comprobar URLs limpias
+        run: bash scripts/check-clean-urls.sh
       - name: Setup Pages
         uses: actions/configure-pages@v5
       - name: Upload artifact

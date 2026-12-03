@@ -26,19 +26,19 @@ const SEARCH_ICON = `
 function navLinksHtml(profile) {
   if (!profile) {
     return `
-      <a class="header__nav-link" href="./auth.html?mode=register">Crea tu cuenta</a>
-      <a class="header__nav-link" href="./auth.html">Ingresa</a>`;
+      <a class="header__nav-link" href="./auth?mode=register">Crea tu cuenta</a>
+      <a class="header__nav-link" href="./auth">Ingresa</a>`;
   }
   const firstName = (profile.full_name ?? 'Mi cuenta').split(' ')[0];
   const sellerLink = ['seller', 'admin'].includes(profile.role)
-    ? '<a class="header__nav-link" href="./seller.html">Mi panel</a>'
-    : '<a class="header__nav-link" href="./account.html#vender">Vender</a>';
+    ? '<a class="header__nav-link" href="./seller">Mi panel</a>'
+    : '<a class="header__nav-link" href="./account#vender">Vender</a>';
   const adminLink = profile.role === 'admin'
-    ? '<a class="header__nav-link" href="./admin.html">Admin</a>'
+    ? '<a class="header__nav-link" href="./admin">Admin</a>'
     : '';
   return `
-    <a class="header__nav-link" href="./account.html">${escapeHtml(firstName)}</a>
-    <a class="header__nav-link" href="./account.html#compras">Mis compras</a>
+    <a class="header__nav-link" href="./account">${escapeHtml(firstName)}</a>
+    <a class="header__nav-link" href="./account#compras">Mis compras</a>
     ${sellerLink}
     ${adminLink}
     <button class="header__nav-button" type="button" id="logout-button">Salir</button>`;
@@ -50,11 +50,11 @@ function renderHeaderShell(searchQuery) {
   header.innerHTML = `
     <div class="header__inner container">
       <div class="header__top">
-        <a class="header__logo" href="./index.html" aria-label="Stocki, ir al inicio">
+        <a class="header__logo" href="./" aria-label="Stocki, ir al inicio">
           <span class="logo">st<span class="logo__o" aria-hidden="true"></span>cki</span>
           <span class="logo__tagline">store</span>
         </a>
-        <form class="search-form" id="search-form" role="search" action="./search.html" method="get">
+        <form class="search-form" id="search-form" role="search" action="./search" method="get">
           <label class="visually-hidden" for="search-input">Buscar productos</label>
           <input class="search-form__input" id="search-input" type="search" name="q"
                  placeholder="Buscar productos, marcas y más…" value="${escapeHtml(searchQuery)}" />
@@ -62,7 +62,7 @@ function renderHeaderShell(searchQuery) {
         </form>
         <nav class="header__nav" aria-label="Cuenta y carrito">
           <span id="header-session-links"></span>
-          <a class="header__cart" href="./cart.html" aria-label="Ver carrito">
+          <a class="header__cart" href="./cart" aria-label="Ver carrito">
             ${CART_ICON}
             <span class="header__cart-badge header__cart-badge--empty" id="cart-badge"></span>
           </a>
@@ -113,7 +113,7 @@ async function renderSessionLinks() {
         // no herede (ni fusione) los ítems del usuario saliente
         clearLocalCart();
         showToast('Sesión cerrada', 'success');
-        window.location.href = './index.html';
+        window.location.href = './';
       } catch (error) {
         showToast(error.message ?? 'No se pudo cerrar sesión', 'error');
       }
@@ -129,7 +129,7 @@ async function renderCategoriesNav() {
     nav.innerHTML = categories
       .map(
         (category) => `
-          <a class="categories-nav__link" href="./search.html?category=${encodeURIComponent(category.slug)}">
+          <a class="categories-nav__link" href="./search?category=${encodeURIComponent(category.slug)}">
             ${escapeHtml(category.name)}
           </a>`
       )
@@ -167,7 +167,7 @@ export async function initLayout({ searchQuery = '' } = {}) {
 
 // Guardia para páginas que exigen sesión (y opcionalmente un rol mínimo).
 // Devuelve el perfil o redirige y devuelve null.
-export async function requireAuth({ roles = null, redirectTo = './auth.html' } = {}) {
+export async function requireAuth({ roles = null, redirectTo = './auth' } = {}) {
   const user = await getUser();
   if (!user) {
     // Se conserva también el hash para volver a la pestaña exacta (#compras, #ventas…)
@@ -178,7 +178,7 @@ export async function requireAuth({ roles = null, redirectTo = './auth.html' } =
   const profile = await getMyProfile();
   if (roles && !roles.includes(profile?.role)) {
     showToast('No tienes permisos para acceder a esta sección', 'warning');
-    window.location.href = './index.html';
+    window.location.href = './';
     return null;
   }
   return profile;

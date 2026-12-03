@@ -162,7 +162,7 @@ Deno.serve(async (req: Request): Promise<Response> => {
     // El invitado vuelve del pago con su token en el enlace: es lo único que le
     // permite ver la orden (puede regresar en otro navegador o aplicación).
     const guestSuffix = isGuestOrder(order) ? `&token=${encodeURIComponent(orderToken)}` : '';
-    const confirmationUrl = `${siteUrl}/order-confirmation.html?order=${order.id}${guestSuffix}`;
+    const confirmationUrl = `${siteUrl}/order-confirmation?order=${order.id}${guestSuffix}`;
     const ctx: CheckoutContext = { siteUrl, supabaseUrl, confirmationUrl };
     const adapter = getAdapter(gateway);
     const payload = await adapter.createCheckout(order, items, ctx);

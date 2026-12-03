@@ -9,18 +9,22 @@ import { qs, qsa, getQueryParam } from '../utils/dom.js';
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MIN_PASSWORD_LENGTH = 6;
 
-// Solo se aceptan rutas relativas simples (ej. "cart.html?paso=2") para
+// Solo se aceptan rutas relativas simples (ej. "cart?paso=2") para
 // evitar open redirects hacia dominios externos o esquemas peligrosos.
+// Los enlaces viejos traían la extensión ("checkout" + ".html"): se quita
+// para que la dirección quede limpia ("index" es el inicio: "./").
 function getSafeNextUrl() {
-  const next = (getQueryParam('next') ?? '').trim();
+  const next = (getQueryParam('next') ?? '')
+    .trim()
+    .replace(/^index(?=$|[?#.])/, '')
+    .replace(/^([^?#]*?)\.html(?=$|[?#])/, '$1');
   const isUnsafe =
-    !next ||
     next.includes('//') ||
     next.includes('\\') ||
     next.includes(':') ||
     next.startsWith('/') ||
     next.startsWith('.');
-  return isUnsafe ? './index.html' : `./${next}`;
+  return isUnsafe ? './' : `./${next}`;
 }
 
 // Supabase Auth responde en inglés: se traducen los errores más comunes.
@@ -166,7 +170,7 @@ async function init() {
     // Con sesión activa esta página no tiene sentido: se vuelve a la portada
     const user = await getUser();
     if (user) {
-      window.location.replace('./index.html');
+      window.location.replace('./');
       return;
     }
   } catch {

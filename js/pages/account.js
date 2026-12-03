@@ -124,7 +124,7 @@ function orderCardHtml(order) {
     .join('');
   const pendingLink =
     status === 'pendiente'
-      ? `<a class="order-card__link" href="./order-confirmation.html?order=${encodeURIComponent(order.id)}">Ver estado del pago</a>`
+      ? `<a class="order-card__link" href="./order-confirmation?order=${encodeURIComponent(order.id)}">Ver estado del pago</a>`
       : '';
   return `
     <article class="order-card">
@@ -154,7 +154,7 @@ async function loadOrders() {
       renderEmptyState(container, {
         title: 'Aún no tienes compras',
         text: 'Cuando compres en Stocki, tus órdenes y su estado aparecerán aquí.',
-        actionHtml: '<a class="btn btn--primary" href="./search.html">Explorar productos</a>',
+        actionHtml: '<a class="btn btn--primary" href="./search">Explorar productos</a>',
       });
       return;
     }
@@ -180,7 +180,7 @@ function renderSellSection() {
       <div class="card sell-card">
         <h2 class="card__title">Ya puedes vender en Stocki</h2>
         <p class="sell-card__text">Tu perfil de vendedor está activo. Administra tus productos, tu stock y tus ventas desde tu panel.</p>
-        <a class="btn btn--primary" href="./seller.html">Ir a mi panel de vendedor</a>
+        <a class="btn btn--primary" href="./seller">Ir a mi panel de vendedor</a>
       </div>`;
     return;
   }

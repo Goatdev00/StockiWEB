@@ -136,7 +136,7 @@ function lockForm() {
 function orderPageUrl(orderId, orderToken) {
   const params = new URLSearchParams({ order: orderId });
   if (orderToken) params.set('token', orderToken);
-  return `./order-confirmation.html?${params}`;
+  return `./order-confirmation?${params}`;
 }
 
 function showPaymentRetry(orderUrl) {
@@ -248,13 +248,13 @@ async function init() {
     const user = await getUser();
     if (!user && !(await isGuestCheckoutAvailable())) {
       // La base aún no admite compras de invitado: se pide sesión, como antes
-      window.location.replace('./auth.html?next=checkout.html');
+      window.location.replace('./auth?next=checkout');
       return;
     }
 
     cartItems = getCartItems();
     if (cartItems.length === 0) {
-      window.location.replace('./cart.html');
+      window.location.replace('./cart');
       return;
     }
 
@@ -265,7 +265,7 @@ async function init() {
     if (hasInvalidItems) {
       // El carrito es la pantalla donde se resuelven faltantes y stock
       showToast('Algunos productos del carrito cambiaron; revísalo antes de continuar', 'warning');
-      window.location.replace('./cart.html');
+      window.location.replace('./cart');
       return;
     }
 
@@ -287,7 +287,7 @@ async function init() {
     renderEmptyState(loadingArea, {
       title: 'No pudimos preparar el checkout',
       text: 'Revisa tu conexión e inténtalo de nuevo desde el carrito.',
-      actionHtml: '<a class="btn btn--primary" href="./cart.html">Volver al carrito</a>',
+      actionHtml: '<a class="btn btn--primary" href="./cart">Volver al carrito</a>',
     });
     showToast('Error al cargar el checkout', 'error');
   }

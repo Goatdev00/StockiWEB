@@ -20,7 +20,7 @@ function renderNotFound(container) {
   renderEmptyState(container, {
     title: 'Producto no encontrado',
     text: 'El producto que buscas no existe o ya no está disponible.',
-    actionHtml: '<a class="btn btn--primary" href="./index.html">Volver al inicio</a>',
+    actionHtml: '<a class="btn btn--primary" href="./">Volver al inicio</a>',
   });
 }
 
@@ -55,7 +55,7 @@ function galleryHtml(item) {
 function detailHtml(item) {
   const inStock = Number(item.stock) > 0;
   const categoryHtml = item.category_slug
-    ? `<a class="product-info__category" href="./search.html?category=${encodeURIComponent(item.category_slug)}">
+    ? `<a class="product-info__category" href="./search?category=${encodeURIComponent(item.category_slug)}">
          ${escapeHtml(item.category_name ?? 'Ver categoría')}
        </a>`
     : '';
@@ -167,7 +167,7 @@ function initPurchaseActions() {
     try {
       await addToCart(product.id, quantity);
       if (redirectToCart) {
-        window.location.href = './cart.html';
+        window.location.href = './cart';
         return;
       }
       showToast('Producto agregado al carrito', 'success');
@@ -234,7 +234,7 @@ async function loadProduct() {
     renderEmptyState(container, {
       title: 'No pudimos cargar el producto',
       text: 'Verifica tu conexión e inténtalo de nuevo.',
-      actionHtml: '<a class="btn btn--primary" href="./index.html">Volver al inicio</a>',
+      actionHtml: '<a class="btn btn--primary" href="./">Volver al inicio</a>',
     });
     showToast('Error al cargar el producto', 'error');
   }

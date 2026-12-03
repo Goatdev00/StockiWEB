@@ -16,7 +16,7 @@ export function productCardHtml(product) {
     : '';
   return `
     <article class="product-card">
-      <a class="product-card__link" href="./product.html?id=${encodeURIComponent(product.id)}">
+      <a class="product-card__link" href="./product?id=${encodeURIComponent(product.id)}">
         <div class="product-card__image-wrap">
           <img class="product-card__image" src="${escapeHtml(getMainImage(product))}"
                alt="${escapeHtml(product.title)}" loading="lazy" />

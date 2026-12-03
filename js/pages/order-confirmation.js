@@ -47,8 +47,8 @@ function renderNotFound() {
       ? 'El enlace puede ser incorrecto o la orden pertenece a otra cuenta.'
       : 'El enlace puede estar incompleto. Si compraste sin cuenta, abre el enlace exacto que te mostramos al pagar.',
     actionHtml: hasSession
-      ? '<a class="btn btn--primary" href="./account.html#compras">Ir a mis compras</a>'
-      : '<a class="btn btn--primary" href="./index.html">Ir al inicio</a>',
+      ? '<a class="btn btn--primary" href="./account#compras">Ir a mis compras</a>'
+      : '<a class="btn btn--primary" href="./">Ir al inicio</a>',
   });
 }
 
@@ -80,7 +80,7 @@ function initGuestNote() {
 // Enlace a «Mis compras»; para el invitado no existe y no se muestra
 function purchasesLinkHtml(label, variant) {
   if (guestToken) return '';
-  return `<a class="btn btn--${variant}" href="./account.html#compras">${label}</a>`;
+  return `<a class="btn btn--${variant}" href="./account#compras">${label}</a>`;
 }
 
 function itemsHtml(order) {
@@ -137,7 +137,7 @@ function renderSuccess(order) {
       ${guestNoteHtml()}
       <div class="confirmation__actions">
         ${purchasesLinkHtml('Ver mis compras', 'primary')}
-        <a class="btn btn--${guestToken ? 'primary' : 'secondary'}" href="./search.html">Seguir comprando</a>
+        <a class="btn btn--${guestToken ? 'primary' : 'secondary'}" href="./search">Seguir comprando</a>
       </div>
     </section>`;
   initGuestNote();
@@ -157,7 +157,7 @@ function renderCancelled(order) {
       </p>
       <div class="confirmation__actions">
         ${purchasesLinkHtml('Ir a mis compras', 'primary')}
-        <a class="btn btn--${guestToken ? 'primary' : 'secondary'}" href="./cart.html">Volver al carrito</a>
+        <a class="btn btn--${guestToken ? 'primary' : 'secondary'}" href="./cart">Volver al carrito</a>
       </div>
     </section>`;
 }
