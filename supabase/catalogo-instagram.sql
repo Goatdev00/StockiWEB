@@ -9,12 +9,18 @@
 
 begin;
 
--- 1. Categorías del nuevo catálogo
+-- 1. Categorías del nuevo catálogo. La primera versión de este script creó
+--    "Motos": si existe, se renombra a "Vehículos" (conserva sus productos).
+update public.categories
+set name = 'Vehículos', slug = 'vehiculos'
+where slug = 'motos'
+  and not exists (select 1 from public.categories where slug = 'vehiculos');
+
 insert into public.categories (name, slug) values
   ('Tecnología', 'tecnologia'),
   ('Hogar', 'hogar'),
   ('Belleza y cuidado personal', 'belleza-cuidado-personal'),
-  ('Motos', 'motos')
+  ('Vehículos', 'vehiculos')
 on conflict (slug) do nothing;
 
 -- 2. Retirar los 12 productos de demostración. Se desactivan en vez de
@@ -83,7 +89,7 @@ from (values
          'https://stocki.site/assets/products/ig-airpods-3-3.webp']),
   (7, 'Luz LED ojo de ángel de alta potencia para moto',
    'Exploradora LED tipo ojo de ángel para moto: doble foco LED de alta potencia rodeado por un aro de luz. Ilumina mejor tu camino y le da un estilo único a tu moto.',
-   'motos',
+   'vehiculos',
    array['https://stocki.site/assets/products/ig-ojo-de-angel-1.webp',
          'https://stocki.site/assets/products/ig-ojo-de-angel-2.webp',
          'https://stocki.site/assets/products/ig-ojo-de-angel-3.webp'])
