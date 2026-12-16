@@ -7,8 +7,26 @@
   <!-- Aplica el tema claro/oscuro guardado antes de pintar (ver js/theme.js) -->
   <script src="./js/theme.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Stocki — Compra y vende en Colombia</title>
-  <meta name="description" content="Stocki: el marketplace donde compras y vendes con envíos en toda Colombia." />
+  <title>Stocki — Stock por mayor para tiendas y ecommerce en Colombia</title>
+  <meta name="description" content="Stock por mayor para tiendas y ecommerce en Colombia. Vende por mayor o al detal, y pronto sin inventario. Únete a la lista de espera." />
+  <link rel="canonical" href="https://stocki.site/" />
+
+  <!-- Vista previa al compartir el enlace (WhatsApp, Instagram, Facebook, X) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Stocki" />
+  <meta property="og:locale" content="es_CO" />
+  <meta property="og:url" content="https://stocki.site/" />
+  <meta property="og:title" content="Stocki. Stock para tiendas que van en serio." />
+  <meta property="og:description" content="Stock por mayor para tiendas y ecommerce en Colombia. Vende por mayor o al detal, y pronto sin inventario. Únete a la lista de espera." />
+  <meta property="og:image" content="https://stocki.site/assets/og-stocki.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Stocki. Que el inventario no frene tu tienda." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stocki. Stock para tiendas que van en serio." />
+  <meta name="twitter:description" content="Stock por mayor para tiendas y ecommerce en Colombia. Únete a la lista de espera." />
+  <meta name="twitter:image" content="https://stocki.site/assets/og-stocki.png" />
+
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -21,23 +39,126 @@
 <body>
   <header class="header" id="app-header"></header>
 
-  <main class="page-main">
-    <div class="container">
-      <section class="hero" aria-label="Bienvenida">
-        <h1 class="hero__title">Todo lo que buscas, con envío a toda Colombia</h1>
-        <p class="hero__subtitle">Compra seguro con Bold o MercadoPago, o activa tu perfil de vendedor y publica tus productos hoy mismo.</p>
-        <a class="btn hero__cta" href="./search">Explorar productos</a>
-      </section>
+  <!-- Portada de pre-lanzamiento: Surte, Conecta, Vende. Un solo botón en toda
+       la página: unirse a la lista de espera. Sin catálogo mientras no haya
+       stock real cargado. -->
+  <main class="landing">
+    <section class="landing__bloque landing__bloque--surte" aria-labelledby="surte-titulo">
+      <div class="container">
+        <p class="landing__etiqueta">Surte</p>
+        <h1 class="landing__titulo landing__titulo--hero" id="surte-titulo">Que el inventario no frene tu tienda.</h1>
+        <p class="landing__subtitulo">Stock disponible, a precio de mayorista, para tiendas en Colombia.</p>
+        <a class="btn landing__cta" href="#lista-espera">Unirme a la lista de espera</a>
+      </div>
+    </section>
 
-      <p class="promo-strip">
-        <span class="promo-strip__highlight">Envíos gratis</span> en productos seleccionados · pagos seguros con Bold y MercadoPago
-      </p>
+    <section class="landing__bloque" aria-labelledby="conecta-titulo">
+      <div class="container">
+        <p class="landing__etiqueta">Conecta</p>
+        <h2 class="landing__titulo" id="conecta-titulo">Un catálogo. Dos formas de trabajar.</h2>
+        <div class="modalidades">
+          <article class="modalidad">
+            <h3 class="modalidad__titulo">Compra por mayor</h3>
+            <p class="modalidad__texto">Recibes el stock y lo vendes como quieras: por mayor o al detal, con tu marca y tu precio.</p>
+          </article>
+          <article class="modalidad">
+            <div class="modalidad__cabecera">
+              <h3 class="modalidad__titulo">Conecta tu tienda</h3>
+              <span class="modalidad__pronto">Próximamente</span>
+            </div>
+            <p class="modalidad__texto">Vendes sin inventario: publicas nuestro catálogo en tu tienda online y nosotros alistamos y despachamos.</p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-      <section class="home-section" aria-label="Productos destacados">
-        <h2 class="home-section__title">Novedades</h2>
-        <div id="products-container"></div>
-      </section>
-    </div>
+    <section class="landing__bloque" id="lista-espera" aria-labelledby="vende-titulo">
+      <div class="container">
+        <p class="landing__etiqueta">Vende</p>
+        <h2 class="landing__titulo" id="vende-titulo">Surte. Conecta. Vende.</h2>
+        <p class="landing__subtitulo">Abrimos con una primera tanda de tiendas. Reserva tu lugar.</p>
+        <ul class="garantias" aria-label="Lo que encuentras en Stocki">
+          <li>Stock visible</li>
+          <li>Precios por escrito</li>
+          <li>Envíos nacionales</li>
+        </ul>
+
+        <div class="espera" id="espera">
+          <form class="form espera__form" id="espera-form" novalidate>
+            <h3 class="espera__titulo">Lista de espera</h3>
+
+            <div class="form-field">
+              <label class="form-field__label" for="espera-nombre">Tu nombre</label>
+              <input class="form-field__input" id="espera-nombre" name="nombre" type="text"
+                     autocomplete="name" maxlength="120" required aria-describedby="espera-nombre-error" />
+              <p class="form-field__error" id="espera-nombre-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="espera-tienda">Tu tienda o ecommerce</label>
+              <input class="form-field__input" id="espera-tienda" name="tienda" type="text"
+                     autocomplete="organization" maxlength="160" required
+                     placeholder="Nombre, @usuario o sitio web" aria-describedby="espera-tienda-error" />
+              <p class="form-field__error" id="espera-tienda-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="espera-ciudad">Ciudad</label>
+              <input class="form-field__input" id="espera-ciudad" name="ciudad" type="text"
+                     autocomplete="address-level2" maxlength="80" required aria-describedby="espera-ciudad-error" />
+              <p class="form-field__error" id="espera-ciudad-error" hidden></p>
+            </div>
+
+            <div class="form-field">
+              <label class="form-field__label" for="espera-contacto">WhatsApp o correo</label>
+              <input class="form-field__input" id="espera-contacto" name="contacto" type="text"
+                     autocomplete="email" maxlength="160" required
+                     aria-describedby="espera-contacto-hint espera-contacto-error" />
+              <p class="form-field__hint" id="espera-contacto-hint">Te escribimos por aquí cuando abramos.</p>
+              <p class="form-field__error" id="espera-contacto-error" hidden></p>
+            </div>
+
+            <fieldset class="form-field espera__interes" aria-describedby="espera-interes-error">
+              <legend class="form-field__label">¿Qué te interesa?</legend>
+              <div class="opciones">
+                <label class="opcion"><input type="radio" name="interes" value="mayor" required /> Comprar por mayor</label>
+                <label class="opcion"><input type="radio" name="interes" value="conectar" /> Conectar mi tienda</label>
+                <label class="opcion"><input type="radio" name="interes" value="ambas" /> Ambas</label>
+              </div>
+              <p class="form-field__error" id="espera-interes-error" hidden></p>
+            </fieldset>
+
+            <div class="form-field">
+              <label class="opcion opcion--autoriza">
+                <input type="checkbox" name="autoriza" id="espera-autoriza" required aria-describedby="espera-autoriza-error" />
+                <span>Autorizo a Stocki a guardar estos datos y a usarlos solo para contactarme sobre la lista de espera. Puedo pedir que los corrijan o los borren cuando quiera.</span>
+              </label>
+              <p class="form-field__error" id="espera-autoriza-error" hidden></p>
+            </div>
+
+            <!-- Trampa para bots: las personas no ven este campo -->
+            <div class="espera__trampa" aria-hidden="true">
+              <label for="espera-web">No llenes este campo</label>
+              <input id="espera-web" name="web" type="text" tabindex="-1" autocomplete="off" />
+            </div>
+
+            <p class="espera__error" id="espera-error" role="alert" hidden></p>
+            <button class="btn landing__cta btn--block" type="submit" id="espera-enviar">Unirme a la lista de espera</button>
+          </form>
+
+          <div class="espera__exito" id="espera-exito" tabindex="-1" hidden>
+            <h3 class="espera__titulo">Quedaste en la lista.</h3>
+            <p class="espera__texto">Te escribiremos por el medio que dejaste cuando abramos la primera tanda.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing__bloque landing__bloque--cierre" aria-label="Firma de Stocki">
+      <div class="container">
+        <p class="landing__firma"><span class="landing__marca">Stocki.</span> Stock para tiendas que van en serio.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="footer" id="app-footer"></footer>

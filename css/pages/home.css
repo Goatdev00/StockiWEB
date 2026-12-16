@@ -1,71 +1,332 @@
-/* Archivo: /css/pages/home.css — Estilos específicos de la portada.
-   El hero replica los banners oscuros redondeados de las capturas de
-   referencia; la franja promocional, el aviso blanco bajo el banner. */
+/* Archivo: /css/pages/home.css — Portada de pre-lanzamiento.
+   Tres bloques (Surte, Conecta, Vende) y un cierre con la firma. Primero
+   celular: los clientes llegan desde Instagram. Voz sobria: titulares grandes,
+   mucho aire y un solo botón por pantalla (el ámbar de la lista de espera).
+   El ámbar como color de TEXTO solo se usa en el tema oscuro: sobre el fondo
+   claro no llega al contraste mínimo, ahí el acento va en barras y puntos. */
 
-.hero {
-  background-color: var(--color-banner-oscuro);
-  border-radius: var(--radio-tarjeta);
-  color: var(--color-sobre-color);
-  padding: 36px 24px;
+.landing {
+  flex: 1;
+}
+
+.landing__bloque {
+  padding: 72px 0;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* Surte: ocupa la primera pantalla para que el botón no compita con nada */
+.landing__bloque--surte {
+  border-top: none;
   display: flex;
-  flex-direction: column;
-  gap: 10px;
-  align-items: flex-start;
+  align-items: center;
+  min-height: calc(100vh - 64px);
+  min-height: calc(100svh - 64px);
+  padding: 56px 0 72px;
 }
 
-.hero__title {
-  font-size: 1.6rem;
+/* Nombre del bloque: Surte / Conecta / Vende */
+.landing__etiqueta {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 0.78rem;
   font-weight: 700;
-  max-width: 560px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-texto-secundario);
 }
 
-.hero__subtitle {
-  font-size: 0.95rem;
-  opacity: 0.88;
-  max-width: 480px;
+.landing__etiqueta::before {
+  content: '';
+  width: 28px;
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--color-primario);
 }
 
-.hero__cta {
-  margin-top: 8px;
+.landing__titulo {
+  font-size: clamp(1.9rem, 7vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  max-width: 18ch;
+  text-wrap: balance;
+}
+
+.landing__titulo--hero {
+  font-size: clamp(2.5rem, 10vw, 4.75rem);
+  line-height: 1.04;
+  max-width: 13ch;
+}
+
+.landing__subtitulo {
+  margin-top: 20px;
+  font-size: clamp(1.05rem, 1rem + 0.6vw, 1.3rem);
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+  max-width: 36ch;
+}
+
+/* Único botón de la página */
+.landing__cta {
+  margin-top: 36px;
+  min-height: 52px;
+  padding: 14px 28px;
+  font-size: 1rem;
+  font-weight: 700;
   background-color: var(--color-primario);
   color: var(--color-sobre-primario);
 }
 
-.hero__cta:hover {
+.landing__cta:hover {
   background-color: var(--color-primario-oscuro);
 }
 
-@media (min-width: 768px) {
-  .hero {
-    padding: 52px 44px;
-  }
-
-  .hero__title {
-    font-size: 2.1rem;
-  }
+.landing__cta:disabled:hover {
+  background-color: var(--color-primario);
 }
 
-.promo-strip {
+/* ---------- Conecta: las dos modalidades ---------- */
+.modalidades {
+  display: grid;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.modalidad {
   background-color: var(--color-superficie);
-  border-radius: var(--radio-borde);
-  box-shadow: var(--sombra-tarjeta);
-  text-align: center;
-  font-size: 0.9rem;
-  padding: 10px 16px;
-  margin: 14px 0 24px;
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 28px 24px;
 }
 
-.promo-strip__highlight {
-  color: var(--color-exito);
+.modalidad__cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.modalidad__titulo {
+  font-size: 1.25rem;
   font-weight: 700;
 }
 
-.home-section {
-  margin-bottom: 32px;
+.modalidad__texto {
+  margin-top: 12px;
+  line-height: 1.6;
+  color: var(--color-texto-secundario);
 }
 
-.home-section__title {
+.modalidad__pronto {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 999px;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Vende: puntos y lista de espera ---------- */
+.garantias {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin-top: 28px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+}
+
+.garantias li {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.garantias li::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--color-primario);
+}
+
+.espera {
+  margin-top: 40px;
+  max-width: 560px;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-tarjeta);
+  padding: 28px 20px;
+}
+
+.espera__form {
+  gap: 18px;
+}
+
+.espera__titulo {
   font-size: 1.15rem;
   font-weight: 700;
-  margin-bottom: 14px;
+}
+
+.espera__texto {
+  margin-top: 8px;
+  color: var(--color-texto-secundario);
+  line-height: 1.6;
+}
+
+.espera__exito:focus {
+  outline: none;
+}
+
+.espera .form-field__input {
+  min-height: 48px;
+  font-size: 1rem; /* 16px: en iPhone evita el zoom al tocar el campo */
+}
+
+.espera .form-field__input:focus {
+  border-color: var(--color-primario);
+  box-shadow: 0 0 0 1px var(--color-primario);
+}
+
+.espera .form-field__input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.espera__interes {
+  border: none;
+  min-width: 0;
+}
+
+.espera__interes legend {
+  margin-bottom: 8px;
+}
+
+.opciones {
+  display: grid;
+  gap: 8px;
+}
+
+.opcion {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: var(--radio-borde);
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+
+.opcion:has(input:checked) {
+  border-color: var(--color-primario);
+  box-shadow: inset 0 0 0 1px var(--color-primario);
+}
+
+.opcion input {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-primario);
+}
+
+/* Autorización de datos: casilla con texto largo, sin recuadro */
+.opcion--autoriza {
+  align-items: flex-start;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--color-texto-secundario);
+}
+
+.opcion--autoriza:has(input:checked) {
+  box-shadow: none;
+}
+
+.opcion--autoriza input {
+  margin-top: 1px;
+}
+
+.espera__trampa {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.espera__error {
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+/* El rojo de marca no llega a 4.5:1 como texto pequeño en ningún tema:
+   mezclado con el color del texto se oscurece en claro y se aclara en oscuro. */
+.espera .form-field__error,
+.espera__error {
+  color: var(--color-error);
+  color: color-mix(in srgb, var(--color-error) 72%, var(--color-texto));
+}
+
+/* ---------- Cierre ---------- */
+.landing__bloque--cierre {
+  padding: 88px 0 104px;
+}
+
+.landing__firma {
+  font-size: clamp(1.6rem, 6vw, 3rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  max-width: 20ch;
+  text-wrap: balance;
+}
+
+:root[data-theme='dark'] .landing__marca {
+  color: var(--color-primario);
+}
+
+/* ---------- Pantallas más anchas ---------- */
+@media (min-width: 560px) {
+  .opciones {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .espera {
+    padding: 32px;
+  }
+}
+
+@media (min-width: 768px) {
+  .landing__bloque {
+    padding: 112px 0;
+  }
+
+  .landing__bloque--surte {
+    padding: 72px 0 96px;
+  }
+
+  .landing__titulo--hero {
+    max-width: 15ch;
+  }
+
+  .modalidades {
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+
+  .modalidad {
+    padding: 36px 32px;
+  }
+
+  .landing__bloque--cierre {
+    padding: 120px 0 136px;
+  }
 }
