@@ -4,6 +4,20 @@
    listas de filas redondeadas/delineadas para el detalle de órdenes
    (siguiendo las listas de las capturas de referencia). */
 
+/* ---------- Título con acceso al directorio ---------- */
+.admin-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 16px;
+  margin-bottom: 16px;
+}
+
+.admin-head .page-title {
+  margin-bottom: 0;
+}
+
 /* ---------- Tarjetas de resumen ---------- */
 .admin-summary {
   display: grid;

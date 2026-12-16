@@ -17,7 +17,8 @@ function getContainer() {
   return container;
 }
 
-export function showToast(message, type = 'info') {
+// duration (opcional): cuánto se queda en pantalla, en ms (los avisos largos necesitan más)
+export function showToast(message, type = 'info', { duration = TOAST_DURATION_MS } = {}) {
   const container = getContainer();
   const toast = document.createElement('div');
   const modifier = ['success', 'error', 'warning'].includes(type) ? ` toast--${type}` : '';
@@ -25,5 +26,5 @@ export function showToast(message, type = 'info') {
   toast.setAttribute('role', 'status');
   toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
   container.appendChild(toast);
-  setTimeout(() => toast.remove(), TOAST_DURATION_MS);
+  setTimeout(() => toast.remove(), duration);
 }

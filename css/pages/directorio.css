@@ -1,0 +1,883 @@
+/* Archivo: /css/pages/directorio.css
+   Directorio (CRM) del admin: resumen clicable, filtros, tarjetas de
+   contacto con su estado y la ficha con bitácora. Reutiliza los tokens de
+   variables.css y los componentes de components.css (card, btn, form-field,
+   tabs, modal). El color de cada estado se repite en la tarjeta, el select y
+   la bitácora para que se reconozca de un vistazo. */
+
+/* ---------- Cabecera ---------- */
+.crm-back {
+  display: inline-block;
+  font-size: 0.85rem;
+  margin-bottom: 8px;
+}
+
+.crm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: 18px;
+}
+
+.crm-head__text {
+  flex: 1 1 320px;
+}
+
+.crm-head__title {
+  margin-bottom: 4px;
+}
+
+.crm-head__subtitle {
+  font-size: 0.88rem;
+  color: var(--color-texto-secundario);
+  max-width: 640px;
+}
+
+.crm-head__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* En celular la acción principal va primero; en pantallas anchas, a la derecha */
+.crm-head__actions .btn--primary {
+  order: -1;
+}
+
+@media (min-width: 640px) {
+  .crm-head__actions .btn--primary {
+    order: 0;
+  }
+}
+
+/* ---------- Resumen (cada tarjeta filtra por estado) ---------- */
+.crm-summary {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+/* Pantallas de menos de ~356 px (o con la letra del navegador agrandada): en
+   tres columnas «conversación» o «Seguimientos» no caben enteras */
+@media (max-width: 22.25em) {
+  .crm-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 640px) {
+  .crm-summary {
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crm-summary {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+}
+
+.crm-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 14px 18px;
+  border: 2px solid transparent;
+  color: var(--color-texto);
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.crm-stat:hover {
+  box-shadow: var(--sombra-elevada);
+}
+
+.crm-stat--active {
+  border-color: var(--color-accion);
+}
+
+.crm-stat__value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.crm-stat__label {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-texto-secundario);
+  /* Último recurso si aun así no cabe: se parte la palabra (break-word no
+     encoge las columnas, como sí lo haría anywhere) */
+  max-width: 100%;
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+
+/* Celular: el resumen ocupa dos filas compactas en vez de cinco tarjetas grandes */
+@media (max-width: 639px) {
+  .crm-stat {
+    padding: 10px 12px;
+  }
+
+  .crm-stat__value {
+    font-size: 1.2rem;
+  }
+
+  .crm-stat__label {
+    font-size: 0.72rem;
+    line-height: 1.25;
+  }
+}
+
+.crm-stat--alert .crm-stat__value {
+  color: var(--color-error-texto);
+}
+
+/* ---------- Pestañas y filtros ---------- */
+.crm-tab-count {
+  display: inline-block;
+  min-width: 22px;
+  margin-left: 4px;
+  padding: 0 7px;
+  border-radius: 999px;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-secundario);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.tabs__tab--active .crm-tab-count {
+  background-color: var(--color-accion-suave);
+  color: var(--color-accion-texto);
+}
+
+.crm-filters {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  padding: 16px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 640px) {
+  .crm-filters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .crm-filters__search {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (min-width: 1024px) {
+  .crm-filters {
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+  }
+
+  .crm-filters__search {
+    grid-column: auto;
+  }
+}
+
+.crm-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 34px;
+  margin-bottom: 8px;
+}
+
+.crm-count {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Colores por estado ---------- */
+.crm-card--por_contactar,
+.crm-status-select--por_contactar {
+  --crm-estado: var(--color-texto-secundario);
+}
+
+.crm-card--contactado,
+.crm-status-select--contactado {
+  --crm-estado: var(--color-accion);
+}
+
+.crm-card--interesado,
+.crm-status-select--interesado {
+  --crm-estado: var(--color-primario);
+}
+
+.crm-card--negociando,
+.crm-status-select--negociando {
+  --crm-estado: var(--color-alerta);
+}
+
+.crm-card--activo,
+.crm-status-select--activo {
+  --crm-estado: var(--color-exito);
+}
+
+.crm-card--en_pausa,
+.crm-status-select--en_pausa {
+  --crm-estado: var(--color-borde-fuerte);
+}
+
+.crm-card--descartado,
+.crm-status-select--descartado {
+  --crm-estado: var(--color-error);
+}
+
+/* ---------- Tarjetas de contacto ---------- */
+.crm-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 680px) {
+  .crm-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+  }
+}
+
+@media (min-width: 1100px) {
+  .crm-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.crm-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  border-top: 4px solid var(--crm-estado, var(--color-borde));
+  min-width: 0;
+}
+
+/* Textos que escribe el usuario: un enlace o un correo largo (sin espacios) se
+   parte en vez de salirse de la tarjeta o de la ficha. Solo en estos textos: en
+   botones y etiquetas, "anywhere" dejaría partir palabras en pantallas angostas. */
+.crm-card__person,
+.crm-card__description,
+.crm-card__location,
+.crm-card__meta,
+.crm-follow,
+.crm-chip,
+.crm-phone,
+.crm-sheet__address,
+.crm-sheet__text,
+.crm-sheet__meta,
+.crm-modal .modal__title,
+.modal__content > p {
+  overflow-wrap: anywhere;
+}
+
+/* Si el nombre y las insignias no caben en un renglón, las insignias bajan:
+   el nombre no se aplasta ni se parte a mitad de palabra */
+.crm-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 4px 8px;
+}
+
+.crm-card__name {
+  flex: 1 1 11rem;
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.3;
+  min-width: 0;
+}
+
+.crm-card__open {
+  max-width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  color: var(--color-texto);
+  font-weight: inherit;
+  text-align: left;
+  /* Un nombre de una sola palabra larga (p. ej. un usuario de Instagram) se
+     parte al llegar al borde: con break-word el botón se saldría de la tarjeta */
+  overflow-wrap: anywhere;
+}
+
+.crm-card__open:hover {
+  color: var(--color-accion);
+  text-decoration: underline;
+}
+
+.crm-card__badges {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 4px;
+  max-width: 100%;
+}
+
+.crm-card__person {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.crm-card__description {
+  font-size: 0.84rem;
+  color: var(--color-texto-secundario);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.crm-card__location {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.82rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-card__location svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.crm-card__meta {
+  font-size: 0.78rem;
+  color: var(--color-texto-secundario);
+}
+
+/* El estado se ve completo: si no cabe junto a «Ver ficha», el botón baja */
+.crm-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-fondo);
+}
+
+.crm-card__footer .crm-status-select {
+  flex: 1 0 auto;
+  max-width: 100%;
+}
+
+.crm-card__footer .btn {
+  margin-left: auto;
+}
+
+/* ---------- Badges, chips y select de estado ---------- */
+.crm-badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background-color: var(--color-fondo);
+  color: var(--color-texto-secundario);
+}
+
+.crm-badge--cliente {
+  background-color: var(--color-exito-suave);
+  color: var(--color-exito-texto);
+}
+
+.crm-badge--proveedor {
+  background-color: var(--color-accion-suave);
+  color: var(--color-accion-texto);
+}
+
+.crm-badge--comprador {
+  background-color: var(--color-primario-suave);
+  color: var(--color-primario-texto);
+}
+
+.crm-badge--alta,
+.crm-badge--prioridad-alta {
+  background-color: var(--color-error-suave);
+  color: var(--color-error-texto);
+}
+
+.crm-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.crm-chip {
+  padding: 2px 10px;
+  border-radius: 999px;
+  background-color: var(--color-fondo);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.crm-chip--tag {
+  background: none;
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto-secundario);
+}
+
+.crm-status-select {
+  padding: 7px 10px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border-left: 5px solid var(--crm-estado, var(--color-borde-fuerte));
+}
+
+/* Con el foco, la franja sigue mostrando el color del estado: el resto del
+   borde y la sombra ya marcan el foco */
+.form-field__select.crm-status-select:focus {
+  border-left-color: var(--crm-estado, var(--color-borde-fuerte));
+}
+
+/* ---------- Teléfonos y WhatsApp ---------- */
+.crm-phones {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crm-phone {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.crm-phone--more {
+  font-size: 0.78rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-phone__number {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-texto);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.crm-phone__number svg {
+  color: var(--color-texto-secundario);
+}
+
+.crm-whatsapp {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--color-exito-fuerte);
+  color: var(--color-sobre-color);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.crm-whatsapp:hover {
+  background-color: var(--color-exito-fuerte-hover);
+  text-decoration: none;
+}
+
+/* ---------- Seguimiento ---------- */
+.crm-follow {
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.crm-follow__label {
+  font-weight: 600;
+}
+
+.crm-follow__date {
+  color: var(--color-texto-secundario);
+  white-space: nowrap;
+}
+
+.crm-due {
+  display: inline-block;
+  margin-left: 4px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.crm-due--vencido {
+  background-color: var(--color-error-suave);
+  color: var(--color-error-texto);
+}
+
+.crm-due--hoy {
+  background-color: var(--color-alerta-suave);
+  color: var(--color-alerta-texto);
+}
+
+.crm-due--pronto {
+  background-color: var(--color-accion-suave);
+  color: var(--color-accion-texto);
+}
+
+/* ---------- Modales anchos (ficha y formulario) ---------- */
+.modal__dialog.crm-modal {
+  width: min(940px, 100%);
+}
+
+.crm-modal-note {
+  font-size: 0.85rem;
+  color: var(--color-texto-secundario);
+  margin-bottom: 14px;
+}
+
+.crm-danger-link {
+  color: var(--color-error-texto);
+}
+
+/* Botón guardando: no se deshabilita (perdería el foco), se marca ocupado */
+.crm-modal .btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: progress;
+}
+
+/* ---------- Ficha ---------- */
+.crm-sheet__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.crm-sheet__top .crm-card__badges {
+  justify-content: flex-start;
+}
+
+.crm-sheet__status {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 220px;
+}
+
+.crm-sheet__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+@media (min-width: 820px) {
+  .crm-sheet__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 24px;
+  }
+}
+
+.crm-sheet__column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.crm-sheet__section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Envoltorio que se repinta cuando cambian los datos: no altera el diseño de la sección */
+.crm-sheet__part {
+  display: contents;
+}
+
+.crm-sheet__section--boxed {
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio-borde);
+  padding: 14px;
+}
+
+.crm-sheet__title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-secundario);
+}
+
+.crm-sheet__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.crm-sheet__row {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 0.86rem;
+  overflow-wrap: anywhere;
+}
+
+.crm-sheet__label {
+  color: var(--color-texto-secundario);
+  font-weight: 500;
+}
+
+.crm-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+}
+
+.crm-sheet__address {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.88rem;
+}
+
+.crm-sheet__address svg {
+  flex-shrink: 0;
+  margin-top: 4px;
+  color: var(--color-texto-secundario);
+}
+
+.crm-map-link {
+  align-self: flex-start;
+  padding-left: 0;
+}
+
+.crm-sheet__text {
+  font-size: 0.88rem;
+}
+
+.crm-sheet__text--pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.crm-sheet__empty {
+  font-size: 0.84rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-sheet__meta {
+  font-size: 0.76rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-sheet__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 20px;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-fondo);
+}
+
+.crm-followup-form,
+.crm-activity-form {
+  gap: 10px;
+}
+
+.crm-followup-form__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.crm-followup-form__row .form-field {
+  flex: 1 1 160px;
+}
+
+.crm-activity-form__body {
+  min-height: 72px;
+}
+
+.crm-activity-form .btn {
+  align-self: flex-start;
+}
+
+/* ---------- Bitácora ---------- */
+.crm-timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 6px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.crm-timeline__item {
+  position: relative;
+  padding: 8px 10px 8px 14px;
+  border-left: 3px solid var(--color-accion);
+  background-color: var(--color-fondo);
+  border-radius: 0 var(--radio-borde) var(--radio-borde) 0;
+  font-size: 0.84rem;
+}
+
+.crm-timeline__item--estado {
+  border-left-color: var(--color-primario);
+}
+
+.crm-timeline__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 2px 10px;
+}
+
+.crm-timeline__kind {
+  font-weight: 700;
+}
+
+.crm-timeline__when {
+  font-size: 0.74rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-timeline__body {
+  margin-top: 2px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.crm-timeline__delete {
+  margin-top: 4px;
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 0.74rem;
+  color: var(--color-texto-secundario);
+}
+
+.crm-timeline__delete:hover,
+.crm-timeline__delete--armed {
+  color: var(--color-error-texto);
+  text-decoration: underline;
+}
+
+.crm-timeline__empty {
+  font-size: 0.82rem;
+  color: var(--color-texto-secundario);
+}
+
+/* ---------- Formulario de contacto ---------- */
+.crm-form__group {
+  border: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--color-fondo);
+}
+
+.crm-form__legend {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-texto-secundario);
+  margin-bottom: 10px;
+}
+
+@media (min-width: 640px) {
+  .crm-form__row-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.crm-form__phones {
+  min-height: 80px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Con letra grande en pantallas angostas, Cancelar baja de renglón en vez de cortarse */
+.crm-form .admin-modal-actions {
+  flex-wrap: wrap;
+}
+
+.crm-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.crm-check {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px 5px 9px;
+  border: 1px solid var(--color-borde-fuerte);
+  border-radius: 999px;
+  font-size: 0.84rem;
+  cursor: pointer;
+}
+
+.crm-check:has(input:checked) {
+  border-color: var(--color-accion);
+  background-color: var(--color-accion-suave);
+}
+
+.crm-check input {
+  accent-color: var(--color-accion);
+}
+
+/* ---------- Gestión de categorías ---------- */
+.crm-category-new {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.crm-category-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Cada fila es un formulario: Enter dentro del nombre guarda */
+.crm-category-list__form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 8px;
+}
+
+@media (min-width: 640px) {
+  .crm-category-list__form {
+    grid-template-columns: 1fr 110px auto auto;
+  }
+}
+
+.crm-category-list__count {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+  white-space: nowrap;
+}
+
+/* Un aviso con una palabra muy larga (un nombre sin espacios) se parte en vez
+   de salirse de su caja y de la pantalla */
+.toast > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}

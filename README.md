@@ -27,6 +27,7 @@ Marketplace estilo MercadoLibre Colombia: cualquiera puede comprar —con cuenta
 ├── account.html          Perfil, mis compras, activar vendedor
 ├── seller.html           Panel vendedor (CRUD, Dropi, ventas)
 ├── admin.html            Panel admin (usuarios, categorías, productos, órdenes)
+├── directorio.html       Directorio (CRM) del admin: clientes, proveedores y compradores
 ├── css/
 │   ├── variables.css     Paleta e identidad (única fuente de colores)
 │   ├── base.css          Reset y tipografía
@@ -43,6 +44,7 @@ Marketplace estilo MercadoLibre Colombia: cualquiera puede comprar —con cuenta
 │   └── check-clean-urls.sh  Comprobación de URLs limpias (la corre el deploy)
 └── supabase/
     ├── schema.sql        Esquema completo: tablas, RLS, Storage, seed
+    ├── directorio.sql    Solo el directorio (CRM), para bases ya creadas
     ├── config.toml       Config CLI (funciones públicas: webhooks y payments-create)
     ├── .env.example      Plantilla de secretos de Edge Functions
     └── functions/
@@ -95,6 +97,22 @@ El checkout no exige sesión. Sin cuenta, el flujo es:
 Las órdenes con cuenta no cambian: siguen protegidas por RLS y por la sesión de su dueño, y el token de invitado nunca las abre.
 
 Si la base aún no tiene estas funciones (schema.sql sin re-ejecutar), el checkout lo detecta y pide iniciar sesión como antes: publicar el frontend primero no rompe nada.
+
+## Directorio (CRM) del admin
+
+`/directorio`, enlazado desde el panel admin, es la libreta de contactos del negocio: clientes, proveedores y compradores potenciales. Por cada contacto guarda:
+
+- sus datos (teléfonos con botón de WhatsApp, correo, redes, dirección con enlace a Google Maps);
+- sus categorías o rubros;
+- el **estado** en que va la relación (por contactar → contactado → interesado → negociando → activo, o en pausa o descartado);
+- el próximo paso y su fecha de seguimiento;
+- una **bitácora** de llamadas, visitas y notas.
+
+Cada cambio de estado se anota automáticamente en la bitácora, y la lista se puede exportar a Excel (CSV).
+
+- **Activarlo en una base que ya existe:** ejecutar `supabase/directorio.sql` en el editor SQL de Supabase. Una instalación nueva no lo necesita: `schema.sql` ya trae el mismo bloque (sección 7). Ambos se pueden re-ejecutar.
+- **Seguridad:** las tablas `crm_*` tienen RLS de solo admin. Sin sesión ni siquiera hay acceso a la tabla, y cualquier otra cuenta ve 0 filas. Si la sesión se cierra o entra otra cuenta en el mismo navegador (también desde otra pestaña), la página borra los contactos de la pantalla y se recarga.
+- **Los contactos no van en el repositorio** (es público). La carga inicial es un archivo SQL privado, fuera de git, que se ejecuta una vez en el editor SQL. Lo demás se agrega desde la página.
 
 ## Estado de integraciones
 

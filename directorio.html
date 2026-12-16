@@ -1,0 +1,93 @@
+<!-- Archivo: /directorio.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Quita "index" y ".html" de la barra de direcciones (ver js/cleanUrl.js) -->
+  <script src="./js/cleanUrl.js"></script>
+  <!-- Aplica el tema claro/oscuro guardado antes de pintar (ver js/theme.js) -->
+  <script src="./js/theme.js"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Directorio — Stocki</title>
+  <meta name="description" content="Directorio privado del administrador de Stocki: clientes, proveedores y compradores, con el estado de cada relación." />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./css/variables.css" />
+  <link rel="stylesheet" href="./css/base.css" />
+  <link rel="stylesheet" href="./css/components.css" />
+  <link rel="stylesheet" href="./css/pages/admin.css" />
+  <link rel="stylesheet" href="./css/pages/directorio.css" />
+</head>
+<body>
+  <header class="header" id="app-header"></header>
+
+  <main class="page-main">
+    <div class="container">
+      <a class="crm-back" href="./admin">← Panel de administración</a>
+
+      <div class="crm-head">
+        <div class="crm-head__text">
+          <h1 class="page-title crm-head__title">Directorio</h1>
+          <p class="crm-head__subtitle">Clientes, proveedores y compradores: sus datos y en qué vas con cada uno. Solo lo ven los administradores.</p>
+        </div>
+        <div class="crm-head__actions">
+          <button class="btn btn--secondary btn--small" id="categories-button" type="button">Categorías</button>
+          <button class="btn btn--secondary btn--small" id="export-button" type="button">Exportar a Excel</button>
+          <button class="btn btn--primary btn--small" id="new-contact-button" type="button">Nuevo contacto</button>
+        </div>
+      </div>
+
+      <section class="crm-summary" id="crm-summary" aria-label="Resumen del directorio"></section>
+
+      <div class="tabs" id="kind-tabs" role="tablist" aria-label="Tipo de contacto">
+        <button class="tabs__tab tabs__tab--active" id="tab-todos" type="button" role="tab"
+                aria-selected="true" aria-controls="crm-results" data-kind="todos">Todos</button>
+        <button class="tabs__tab" id="tab-clientes" type="button" role="tab"
+                aria-selected="false" aria-controls="crm-results" data-kind="cliente">Clientes</button>
+        <button class="tabs__tab" id="tab-proveedores" type="button" role="tab"
+                aria-selected="false" aria-controls="crm-results" data-kind="proveedor">Proveedores</button>
+        <button class="tabs__tab" id="tab-compradores" type="button" role="tab"
+                aria-selected="false" aria-controls="crm-results" data-kind="comprador">Compradores</button>
+      </div>
+
+      <section class="card crm-filters" aria-label="Buscar y filtrar">
+        <div class="form-field crm-filters__search">
+          <label class="form-field__label" for="crm-search">Buscar</label>
+          <input class="form-field__input" id="crm-search" type="search" autocomplete="off"
+                 placeholder="Nombre, persona, teléfono, dirección, nota…" />
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="crm-status-filter">Estado</label>
+          <select class="form-field__select" id="crm-status-filter"></select>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="crm-category-filter">Categoría</label>
+          <select class="form-field__select" id="crm-category-filter"></select>
+        </div>
+        <div class="form-field">
+          <label class="form-field__label" for="crm-sort">Ordenar por</label>
+          <select class="form-field__select" id="crm-sort">
+            <option value="seguimiento">Próximo seguimiento</option>
+            <option value="recientes">Actualizados hace poco</option>
+            <option value="nombre">Nombre (A-Z)</option>
+          </select>
+        </div>
+      </section>
+
+      <div class="crm-results-head">
+        <p class="crm-count" id="crm-count" aria-live="polite"></p>
+        <button class="btn btn--ghost btn--small" id="clear-filters-button" type="button" hidden>Quitar filtros</button>
+      </div>
+
+      <div id="crm-results" role="tabpanel" aria-labelledby="tab-todos"></div>
+    </div>
+  </main>
+
+  <footer class="footer" id="app-footer"></footer>
+
+  <script type="module" src="./js/pages/directorio.js"></script>
+</body>
+</html>
