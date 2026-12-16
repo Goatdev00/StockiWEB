@@ -61,14 +61,11 @@ const ROLE_LABELS = { buyer: 'Comprador', seller: 'Vendedor', admin: 'Administra
 
 /* ---------- Tema claro/oscuro ---------- */
 // js/theme.js aplica el tema guardado antes de pintar; aquí vive el interruptor.
-// Por defecto, claro: solo "dark" guardado lo cambia.
 const THEME_KEY = 'stocki-tema';
-
-const themeFrom = (value) => (value === 'dark' ? 'dark' : 'light');
 
 function savedTheme() {
   try {
-    return themeFrom(localStorage.getItem(THEME_KEY));
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
   } catch {
     return 'light';
   }
@@ -95,21 +92,15 @@ function bindThemeSwitch() {
   });
   // Otras pestañas abiertas del sitio cambian a la vez
   window.addEventListener('storage', (event) => {
-    if (event.key === THEME_KEY) applyTheme(themeFrom(event.newValue));
+    if (event.key === THEME_KEY) applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
   });
 }
-
-// Portada (pre-lanzamiento): header mínimo, sin buscador, categorías, carrito
-// ni registro, para que el único botón de la pantalla sea la lista de espera.
-// Quien ya tiene sesión (p. ej. el admin) sigue viendo su menú de cuenta.
-let landingMode = false;
 
 // Invitado: registro como enlace y "Ingresa" como botón.
 // Con sesión: accesos frecuentes con ícono (solo en pantallas anchas) y el
 // resto de la cuenta en un menú desplegable, para que no se amontonen.
 function navLinksHtml(profile) {
   if (!profile) {
-    if (landingMode) return '';
     return `
       <a class="header__nav-link header__nav-link--register" href="./auth?mode=register">Crea tu cuenta</a>
       <a class="header__login" href="./auth">Ingresa</a>`;
@@ -120,12 +111,9 @@ function navLinksHtml(profile) {
   const isSeller = ['seller', 'admin'].includes(profile.role);
   const sellerHref = isSeller ? './seller' : './account#vender';
   const role = ROLE_LABELS[profile.role] ?? '';
-  const shortcuts = landingMode
-    ? ''
-    : `
+  return `
     <a class="header__nav-link header__nav-link--shortcut" href="./account#compras">${BAG_ICON}<span>Mis compras</span></a>
-    <a class="header__nav-link header__nav-link--shortcut" href="${sellerHref}">${STORE_ICON}<span>${isSeller ? 'Mi panel' : 'Vender'}</span></a>`;
-  return `${shortcuts}
+    <a class="header__nav-link header__nav-link--shortcut" href="${sellerHref}">${STORE_ICON}<span>${isSeller ? 'Mi panel' : 'Vender'}</span></a>
     <div class="account-menu">
       <button class="account-menu__button" type="button" aria-expanded="false" aria-controls="account-menu-panel">
         <span class="account-menu__avatar" aria-hidden="true">${avatar}</span>
@@ -189,40 +177,16 @@ function bindAccountMenu() {
   });
 }
 
-const LOGO_HTML = `
-  <a class="header__logo" href="./" aria-label="Stocki, ir al inicio">
-    <span class="logo">st<span class="logo__o" aria-hidden="true"></span>cki</span>
-    <span class="logo__tagline">store</span>
-  </a>`;
-
-const THEME_SWITCH_HTML = `
-  <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false"
-          aria-label="Modo oscuro" title="Cambiar entre modo claro y oscuro">
-    <span class="theme-switch__track" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
-    <span class="theme-switch__knob" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
-  </button>`;
-
 function renderHeaderShell(searchQuery) {
   const header = qs('#app-header');
   if (!header) return;
-  if (landingMode) {
-    header.classList.add('header--landing');
-    header.innerHTML = `
-      <div class="header__inner container">
-        <div class="header__top">
-          ${LOGO_HTML}
-          <nav class="header__nav" aria-label="Cuenta y tema">
-            <div class="header__session" id="header-session-links"></div>
-            ${THEME_SWITCH_HTML}
-          </nav>
-        </div>
-      </div>`;
-    return;
-  }
   header.innerHTML = `
     <div class="header__inner container">
       <div class="header__top">
-        ${LOGO_HTML}
+        <a class="header__logo" href="./" aria-label="Stocki, ir al inicio">
+          <span class="logo">st<span class="logo__o" aria-hidden="true"></span>cki</span>
+          <span class="logo__tagline">store</span>
+        </a>
         <form class="search-form" id="search-form" role="search" action="./search" method="get">
           <label class="visually-hidden" for="search-input">Buscar productos</label>
           <input class="search-form__input" id="search-input" type="search" name="q"
@@ -235,7 +199,11 @@ function renderHeaderShell(searchQuery) {
             ${CART_ICON}
             <span class="header__cart-badge header__cart-badge--empty" id="cart-badge"></span>
           </a>
-          ${THEME_SWITCH_HTML}
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false"
+                  aria-label="Modo oscuro" title="Cambiar entre modo claro y oscuro">
+            <span class="theme-switch__track" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
+            <span class="theme-switch__knob" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
+          </button>
         </nav>
       </div>
       <div class="header__bottom">
@@ -247,12 +215,10 @@ function renderHeaderShell(searchQuery) {
 function renderFooter() {
   const footer = qs('#app-footer');
   if (!footer) return;
-  // Firma de marca. La razón social, el NIT y el contacto se agregan aquí
-  // cuando existan (el dueño pidió no publicar espacios vacíos).
   footer.innerHTML = `
     <div class="footer__content container">
-      <p class="footer__firma"><span class="footer__marca">Stocki.</span> Stock para tiendas que van en serio.</p>
-      <p class="footer__text">© ${new Date().getFullYear()} Stocki · Colombia</p>
+      <p class="footer__text">Stocki · Marketplace hecho en Colombia</p>
+      <p class="footer__text">Compra protegida · Pagos procesados por Bold y MercadoPago</p>
     </div>`;
 }
 
@@ -312,9 +278,7 @@ async function renderCategoriesNav() {
   }
 }
 
-// landing: header mínimo de la portada (ver landingMode)
-export async function initLayout({ searchQuery = '', landing = false } = {}) {
-  landingMode = landing;
+export async function initLayout({ searchQuery = '' } = {}) {
   // Antes de pintar nada: así también cubre las imágenes que se rendericen después
   installImageFallback();
   renderHeaderShell(searchQuery);

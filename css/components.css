@@ -81,12 +81,6 @@
   margin-left: auto;
 }
 
-/* Portada: solo logo, interruptor de tema y, con sesión, el menú de cuenta */
-.header--landing .header__top {
-  padding-bottom: 10px;
-  flex-wrap: nowrap;
-}
-
 .header__session {
   display: flex;
   align-items: center;
@@ -480,21 +474,6 @@
 .footer__text {
   color: var(--color-texto-secundario);
   font-size: 0.8rem;
-}
-
-/* Firma de marca: "Stocki. Stock para tiendas que van en serio." */
-.footer__firma {
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--color-texto);
-}
-
-.footer__marca {
-  font-weight: 800;
-}
-
-:root[data-theme='dark'] .footer__marca {
-  color: var(--color-primario);
 }
 
 /* ---------- Botones ---------- */
