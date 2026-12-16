@@ -8,10 +8,14 @@
   display: none;
 }
 
-/* ---------- Perfil ---------- */
-.account-profile {
-  max-width: 560px;
+/* Toda la cuenta va en una columna centrada: título, pestañas y tarjetas con
+   el mismo ancho. Antes cada tarjeta tenía su propio ancho y quedaba pegada a
+   la izquierda, con un hueco grande a la derecha en pantallas anchas. */
+.container.account-page {
+  max-width: 912px; /* 880px de contenido + el margen de 16px a cada lado */
 }
+
+/* ---------- Perfil ---------- */
 
 .account-profile__header {
   display: flex;
@@ -42,7 +46,6 @@
   display: flex;
   flex-direction: column;
   gap: 14px;
-  max-width: 720px;
 }
 
 .order-card {
@@ -123,7 +126,6 @@
 
 /* ---------- Vender ---------- */
 .sell-card {
-  max-width: 560px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -135,6 +137,7 @@
 }
 
 .sell-card__text {
+  max-width: 62ch;
   font-size: 0.92rem;
   color: var(--color-texto-secundario);
 }
@@ -157,5 +160,10 @@
 @media (min-width: 768px) {
   .order-card {
     padding: 20px;
+  }
+
+  /* Con la tarjeta ancha, el botón a todo lo ancho pesa más que el formulario */
+  .account-profile .form > .btn {
+    align-self: flex-start;
   }
 }

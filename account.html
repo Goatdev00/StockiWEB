@@ -21,7 +21,7 @@
   <header class="header" id="app-header"></header>
 
   <main class="page-main">
-    <div class="container">
+    <div class="container account-page">
       <h1 class="page-title">Mi cuenta</h1>
 
       <nav class="tabs" aria-label="Secciones de tu cuenta">
@@ -37,22 +37,24 @@
             <span id="profile-role"></span>
           </div>
           <form class="form" id="profile-form" novalidate>
-            <div class="form-field">
-              <label class="form-field__label" for="profile-name">Nombre completo</label>
-              <input class="form-field__input" id="profile-name" name="fullName" type="text"
-                     autocomplete="name" required />
-              <p class="form-field__error" id="profile-name-error" hidden></p>
+            <div class="form-row">
+              <div class="form-field">
+                <label class="form-field__label" for="profile-name">Nombre completo</label>
+                <input class="form-field__input" id="profile-name" name="fullName" type="text"
+                       autocomplete="name" required />
+                <p class="form-field__error" id="profile-name-error" hidden></p>
+              </div>
+              <div class="form-field">
+                <label class="form-field__label" for="profile-phone">Teléfono</label>
+                <input class="form-field__input" id="profile-phone" name="phone" type="tel"
+                       autocomplete="tel" placeholder="Ej: 3001234567" />
+                <p class="form-field__error" id="profile-phone-error" hidden></p>
+              </div>
             </div>
             <div class="form-field">
               <label class="form-field__label" for="profile-email">Correo electrónico</label>
               <input class="form-field__input" id="profile-email" type="email" readonly />
               <p class="form-field__hint">El correo de tu cuenta no se puede cambiar.</p>
-            </div>
-            <div class="form-field">
-              <label class="form-field__label" for="profile-phone">Teléfono</label>
-              <input class="form-field__input" id="profile-phone" name="phone" type="tel"
-                     autocomplete="tel" placeholder="Ej: 3001234567" />
-              <p class="form-field__error" id="profile-phone-error" hidden></p>
             </div>
             <button class="btn btn--primary" type="submit" id="profile-submit">Guardar cambios</button>
           </form>
