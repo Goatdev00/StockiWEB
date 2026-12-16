@@ -56,9 +56,11 @@ export async function deleteCategory(id) {
 // --- Productos (todos, incluidos inactivos) ---------------------------------
 
 export async function fetchAllProducts() {
+  // products y profiles se unen por dos caminos (el vendedor y los carritos en
+  // cart_items): sin nombrar la llave, la base rechaza la consulta (PGRST201).
   const { data, error } = await supabase
     .from('products')
-    .select('id, title, price, stock, active, source, created_at, seller:profiles(full_name)')
+    .select('id, title, price, stock, active, source, created_at, seller:profiles!products_seller_id_fkey(full_name)')
     .order('created_at', { ascending: false });
   if (error) throw error;
   return data;
