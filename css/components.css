@@ -71,45 +71,228 @@
   margin-top: 2px;
 }
 
+/* Cuenta y carrito: cada elemento con su propia forma para que no se lean
+   como una sola frase. Accesos con ícono, la cuenta como botón blanco con
+   menú y el carrito al final. */
 .header__nav {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 8px;
   margin-left: auto;
 }
 
-.header__nav-link {
-  color: var(--color-texto);
-  font-size: 0.875rem;
-  white-space: nowrap;
+.header__session {
+  display: flex;
+  align-items: center;
+  gap: 4px;
 }
 
-.header__nav-link:hover {
-  color: rgba(0, 0, 0, 0.7);
+.header__nav-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--color-texto);
+  font-size: 0.875rem;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 7px 10px;
+  border-radius: 999px;
+}
+
+.header__nav-link:hover,
+.header__cart:hover {
+  background-color: rgba(255, 255, 255, 0.35);
   text-decoration: none;
 }
 
-.header__nav-button {
-  background: none;
-  border: none;
-  color: var(--color-texto);
-  font-size: 0.875rem;
-  padding: 0;
+/* Los accesos con ícono solo caben con el header ancho; por debajo están
+   dentro del menú de cuenta. */
+.header__nav-link--shortcut {
+  display: none;
 }
 
-.header__nav-button:hover {
-  color: rgba(0, 0, 0, 0.7);
+@media (min-width: 1024px) {
+  .header__nav-link--shortcut {
+    display: inline-flex;
+  }
+}
+
+/* En pantallas muy angostas el registro sigue a un toque desde "Ingresa" */
+@media (max-width: 419.98px) {
+  .header__nav-link--register {
+    display: none;
+  }
+}
+
+.header__login {
+  color: var(--color-texto);
+  background-color: var(--color-superficie);
+  font-size: 0.875rem;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 7px 16px;
+  border-radius: 999px;
+  box-shadow: var(--sombra-tarjeta);
+}
+
+.header__login:hover {
+  background-color: var(--color-fondo);
+  text-decoration: none;
 }
 
 .header__cart {
   position: relative;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   color: var(--color-texto);
 }
 
-.header__cart:hover {
+/* ---------- Menú de cuenta ---------- */
+.account-menu {
+  position: relative;
+  margin-left: 6px;
+}
+
+.account-menu__button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 220px;
+  padding: 4px 10px 4px 4px;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--color-superficie);
+  box-shadow: var(--sombra-tarjeta);
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.account-menu__button:hover {
+  background-color: var(--color-fondo);
+}
+
+.account-menu__avatar {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background-color: var(--color-banner-oscuro);
+  color: var(--color-superficie);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.account-menu__name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.account-menu__chevron {
+  flex-shrink: 0;
+  transition: transform 0.15s ease;
+}
+
+.account-menu__button[aria-expanded='true'] .account-menu__chevron {
+  transform: rotate(180deg);
+}
+
+.account-menu__panel {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 110;
+  width: min(260px, calc(100vw - 32px));
+  padding: 8px 0;
+  background-color: var(--color-superficie);
+  border-radius: var(--radio-tarjeta);
+  box-shadow: var(--sombra-elevada);
+}
+
+.account-menu__head {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px 16px 12px;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.account-menu__fullname {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.account-menu__role {
+  font-size: 0.8rem;
+  color: var(--color-texto-secundario);
+}
+
+.account-menu__list {
+  list-style: none;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--color-borde);
+}
+
+.account-menu__item {
+  display: block;
+  width: 100%;
+  padding: 9px 16px;
+  border: none;
+  background: none;
+  color: var(--color-texto);
+  font: inherit;
+  font-size: 0.9rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.account-menu__item:hover,
+.account-menu__item:focus-visible {
+  background-color: var(--color-fondo);
   text-decoration: none;
+}
+
+.account-menu__logout {
+  margin-top: 6px;
+}
+
+/* Celular: la cuenta muestra solo la inicial y el buscador baja a su propia
+   fila con todo el ancho, así logo, cuenta y carrito quedan en la primera. */
+@media (max-width: 767.98px) {
+  .header__top {
+    row-gap: 10px;
+  }
+
+  .search-form {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .account-menu__name {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+
+  .account-menu__button {
+    gap: 4px;
+    padding-right: 8px;
+  }
 }
 
 .header__cart-badge {

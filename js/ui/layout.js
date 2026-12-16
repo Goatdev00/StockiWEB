@@ -23,25 +23,110 @@ const SEARCH_ICON = `
     <path d="m20 20-3.5-3.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
   </svg>`;
 
+const BAG_ICON = `
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M5 8h14l-1.2 11.1a1 1 0 0 1-1 .9H7.2a1 1 0 0 1-1-.9L5 8Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M9 10V7a3 3 0 0 1 6 0v3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+  </svg>`;
+
+const STORE_ICON = `
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M4 9.5 5.5 4h13L20 9.5a2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0 2.5 2.5 0 0 1-5 0" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M5.5 12v8h13v-8M10 20v-4.5h4V20" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+  </svg>`;
+
+const PERSON_ICON = `
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="8.5" r="3.5" stroke="currentColor" stroke-width="2"/>
+    <path d="M5 20a7 7 0 0 1 14 0" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  </svg>`;
+
+const CHEVRON_ICON = `
+  <svg class="account-menu__chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>`;
+
+const ROLE_LABELS = { buyer: 'Comprador', seller: 'Vendedor', admin: 'Administrador' };
+
+// Invitado: registro como enlace y "Ingresa" como botón.
+// Con sesión: accesos frecuentes con ícono (solo en pantallas anchas) y el
+// resto de la cuenta en un menú desplegable, para que no se amontonen.
 function navLinksHtml(profile) {
   if (!profile) {
     return `
-      <a class="header__nav-link" href="./auth?mode=register">Crea tu cuenta</a>
-      <a class="header__nav-link" href="./auth">Ingresa</a>`;
+      <a class="header__nav-link header__nav-link--register" href="./auth?mode=register">Crea tu cuenta</a>
+      <a class="header__login" href="./auth">Ingresa</a>`;
   }
-  const firstName = (profile.full_name ?? 'Mi cuenta').split(' ')[0];
-  const sellerLink = ['seller', 'admin'].includes(profile.role)
-    ? '<a class="header__nav-link" href="./seller">Mi panel</a>'
-    : '<a class="header__nav-link" href="./account#vender">Vender</a>';
-  const adminLink = profile.role === 'admin'
-    ? '<a class="header__nav-link" href="./admin">Admin</a>'
-    : '';
+  const fullName = (profile.full_name ?? '').trim();
+  const firstName = fullName.split(/\s+/)[0] || 'Mi cuenta';
+  const avatar = fullName ? escapeHtml(fullName[0].toLocaleUpperCase('es')) : PERSON_ICON;
+  const isSeller = ['seller', 'admin'].includes(profile.role);
+  const sellerHref = isSeller ? './seller' : './account#vender';
+  const role = ROLE_LABELS[profile.role] ?? '';
   return `
-    <a class="header__nav-link" href="./account">${escapeHtml(firstName)}</a>
-    <a class="header__nav-link" href="./account#compras">Mis compras</a>
-    ${sellerLink}
-    ${adminLink}
-    <button class="header__nav-button" type="button" id="logout-button">Salir</button>`;
+    <a class="header__nav-link header__nav-link--shortcut" href="./account#compras">${BAG_ICON}<span>Mis compras</span></a>
+    <a class="header__nav-link header__nav-link--shortcut" href="${sellerHref}">${STORE_ICON}<span>${isSeller ? 'Mi panel' : 'Vender'}</span></a>
+    <div class="account-menu">
+      <button class="account-menu__button" type="button" aria-expanded="false" aria-controls="account-menu-panel">
+        <span class="account-menu__avatar" aria-hidden="true">${avatar}</span>
+        <span class="account-menu__name">${escapeHtml(firstName)}</span>
+        ${CHEVRON_ICON}
+      </button>
+      <div class="account-menu__panel" id="account-menu-panel" hidden>
+        <div class="account-menu__head">
+          <span class="account-menu__fullname">${escapeHtml(fullName || 'Mi cuenta')}</span>
+          ${role ? `<span class="account-menu__role">${escapeHtml(role)}</span>` : ''}
+        </div>
+        <ul class="account-menu__list">
+          <li><a class="account-menu__item" href="./account">Mi cuenta</a></li>
+          <li><a class="account-menu__item" href="./account#compras">Mis compras</a></li>
+          <li><a class="account-menu__item" href="${sellerHref}">${isSeller ? 'Mi panel de vendedor' : 'Vender en Stocki'}</a></li>
+          ${profile.role === 'admin' ? '<li><a class="account-menu__item" href="./admin">Administración</a></li>' : ''}
+        </ul>
+        <button class="account-menu__item account-menu__logout" type="button" id="logout-button">Salir</button>
+      </div>
+    </div>`;
+}
+
+// Menú de cuenta (patrón de botón que muestra/oculta un panel). Se engancha
+// una sola vez al header: el contenido de la sesión se repinta varias veces.
+function bindAccountMenu() {
+  const header = qs('#app-header');
+  if (!header) return;
+  const parts = () => {
+    const button = header.querySelector('.account-menu__button');
+    const panel = header.querySelector('.account-menu__panel');
+    return button && panel ? { button, panel } : null;
+  };
+  const setOpen = (open, { focusButton = false } = {}) => {
+    const menu = parts();
+    if (!menu) return;
+    menu.panel.hidden = !open;
+    menu.button.setAttribute('aria-expanded', String(open));
+    if (focusButton) menu.button.focus();
+  };
+
+  header.addEventListener('click', (event) => {
+    if (event.target.closest('.account-menu__button')) {
+      const menu = parts();
+      setOpen(menu.panel.hidden);
+    } else if (event.target.closest('.account-menu__panel a')) {
+      // Un enlace a la misma página (p. ej. #compras estando en la cuenta) no recarga
+      setOpen(false);
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('.account-menu')) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    const menu = parts();
+    if (event.key === 'Escape' && menu && !menu.panel.hidden) setOpen(false, { focusButton: true });
+  });
+  // Al salir del menú con el tabulador se cierra
+  header.addEventListener('focusout', (event) => {
+    const menu = header.querySelector('.account-menu');
+    if (menu && menu.contains(event.target) && !menu.contains(event.relatedTarget)) setOpen(false);
+  });
 }
 
 function renderHeaderShell(searchQuery) {
@@ -61,7 +146,7 @@ function renderHeaderShell(searchQuery) {
           <button class="search-form__button" type="submit" aria-label="Buscar">${SEARCH_ICON}</button>
         </form>
         <nav class="header__nav" aria-label="Cuenta y carrito">
-          <span id="header-session-links"></span>
+          <div class="header__session" id="header-session-links"></div>
           <a class="header__cart" href="./cart" aria-label="Ver carrito">
             ${CART_ICON}
             <span class="header__cart-badge header__cart-badge--empty" id="cart-badge"></span>
@@ -144,6 +229,7 @@ export async function initLayout({ searchQuery = '' } = {}) {
   // Antes de pintar nada: así también cubre las imágenes que se rendericen después
   installImageFallback();
   renderHeaderShell(searchQuery);
+  bindAccountMenu();
   renderFooter();
   updateCartBadge();
   onCartChange(updateCartBadge);
