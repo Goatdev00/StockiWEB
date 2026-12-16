@@ -5,7 +5,7 @@
 .hero {
   background-color: var(--color-banner-oscuro);
   border-radius: var(--radio-tarjeta);
-  color: var(--color-superficie);
+  color: var(--color-sobre-color);
   padding: 36px 24px;
   display: flex;
   flex-direction: column;
@@ -28,7 +28,7 @@
 .hero__cta {
   margin-top: 8px;
   background-color: var(--color-primario);
-  color: var(--color-texto);
+  color: var(--color-sobre-primario);
 }
 
 .hero__cta:hover {

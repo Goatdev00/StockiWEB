@@ -118,7 +118,7 @@
   align-items: center;
   justify-content: center;
   background-color: var(--color-error);
-  color: var(--color-superficie);
+  color: var(--color-sobre-color);
   border: none;
   border-radius: 50%;
   font-size: 0.65rem;

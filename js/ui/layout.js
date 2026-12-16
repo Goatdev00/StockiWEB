@@ -46,7 +46,55 @@ const CHEVRON_ICON = `
     <path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
   </svg>`;
 
+const SUN_ICON = `
+  <svg class="theme-switch__sun" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" fill="currentColor"/>
+    <path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+  </svg>`;
+
+const MOON_ICON = `
+  <svg class="theme-switch__moon" width="12" height="12" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="currentColor"/>
+  </svg>`;
+
 const ROLE_LABELS = { buyer: 'Comprador', seller: 'Vendedor', admin: 'Administrador' };
+
+/* ---------- Tema claro/oscuro ---------- */
+// js/theme.js aplica el tema guardado antes de pintar; aquí vive el interruptor.
+const THEME_KEY = 'stocki-tema';
+
+function savedTheme() {
+  try {
+    return localStorage.getItem(THEME_KEY) === 'dark' ? 'dark' : 'light';
+  } catch {
+    return 'light';
+  }
+}
+
+function applyTheme(theme) {
+  const root = document.documentElement;
+  if (theme === 'dark') root.setAttribute('data-theme', 'dark');
+  else root.removeAttribute('data-theme');
+  qs('#theme-switch')?.setAttribute('aria-checked', String(theme === 'dark'));
+}
+
+function bindThemeSwitch() {
+  // También cubre una página que no cargue js/theme.js (con un destello al cargar)
+  applyTheme(savedTheme());
+  qs('#theme-switch')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    applyTheme(next);
+    try {
+      localStorage.setItem(THEME_KEY, next);
+    } catch {
+      // Sin almacenamiento el cambio vale solo para esta página
+    }
+  });
+  // Otras pestañas abiertas del sitio cambian a la vez
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY) applyTheme(event.newValue === 'dark' ? 'dark' : 'light');
+  });
+}
 
 // Invitado: registro como enlace y "Ingresa" como botón.
 // Con sesión: accesos frecuentes con ícono (solo en pantallas anchas) y el
@@ -151,6 +199,11 @@ function renderHeaderShell(searchQuery) {
             ${CART_ICON}
             <span class="header__cart-badge header__cart-badge--empty" id="cart-badge"></span>
           </a>
+          <button class="theme-switch" id="theme-switch" type="button" role="switch" aria-checked="false"
+                  aria-label="Modo oscuro" title="Cambiar entre modo claro y oscuro">
+            <span class="theme-switch__track" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
+            <span class="theme-switch__knob" aria-hidden="true">${SUN_ICON}${MOON_ICON}</span>
+          </button>
         </nav>
       </div>
       <div class="header__bottom">
@@ -229,6 +282,7 @@ export async function initLayout({ searchQuery = '' } = {}) {
   // Antes de pintar nada: así también cubre las imágenes que se rendericen después
   installImageFallback();
   renderHeaderShell(searchQuery);
+  bindThemeSwitch();
   bindAccountMenu();
   renderFooter();
   updateCartBadge();
